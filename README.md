@@ -69,3 +69,7 @@ All tasks run through Turborepo, so they are cached and only re-run when their i
 
 Architecture Decision Records live in [`docs/adr`](docs/adr) (cross-cutting) and in each
 package's own `docs/adr` folder (package-specific).
+
+## License
+
+[MIT](LICENSE) © Patricia Mateos

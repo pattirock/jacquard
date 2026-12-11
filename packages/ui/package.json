@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "description": "Accessible React 19 components for Jacquard, styled with Tailwind CSS v4 and compatible with React Server Components.",
+  "license": "MIT",
   "type": "module",
   "sideEffects": false,
   "scripts": {
