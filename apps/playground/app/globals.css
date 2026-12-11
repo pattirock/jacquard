@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+/* Jacquard tokens: --ds-* variables plus the Tailwind utilities that use them. */
+@import "@pmateos/tokens/theme.css";
+
+/*
+ * Option (a) from packages/ui ADR-001: @pmateos/ui ships class names, not CSS.
+ * Tailwind skips node_modules by default, so point it at the compiled components.
+ */
+@source "../node_modules/@pmateos/ui/dist";
