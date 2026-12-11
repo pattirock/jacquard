@@ -1,0 +1,6 @@
+{
+  "name": "playground",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Real Next.js 16 (App Router) consumer of @pmateos/ui (set up in Phase 1)."
+}

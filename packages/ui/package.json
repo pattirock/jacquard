@@ -1,0 +1,21 @@
+{
+  "name": "@pmateos/ui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Accessible React 19 components for Jacquard, styled with Tailwind CSS v4 and compatible with React Server Components.",
+  "type": "module",
+  "sideEffects": false,
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@pmateos/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/tsconfig": "workspace:*",
+    "eslint": "catalog:",
+    "typescript": "catalog:"
+  }
+}

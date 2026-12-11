@@ -1,0 +1,60 @@
+/*
+ * @pmateos/tokens · theme.css
+ *
+ * PUBLIC CONTRACT (do not break without a major changeset):
+ *   - This file's path: "@pmateos/tokens/theme.css"
+ *   - The runtime variable names: --ds-*
+ *
+ * Phase 0 (Project 1): a minimal, hand-written set.
+ * Project 2 will generate this same file from DTCG tokens with Style Dictionary,
+ * adding brands, high-contrast mode and prefers-* media queries, without
+ * changing the contract above. Consumers (@pmateos/ui) must not need changes.
+ *
+ * Usage: import it from the consumer's Tailwind entry CSS, after Tailwind:
+ *   @import "tailwindcss";
+ *   @import "@pmateos/tokens/theme.css";
+ */
+
+/*
+ * Tailwind utilities point to runtime variables. "inline" makes Tailwind emit
+ * var(--ds-*) directly, so changing data-mode on an ancestor re-themes everything.
+ * @theme must stay at the top level: it cannot be nested inside selectors.
+ */
+@theme inline {
+  --color-surface: var(--ds-color-bg-surface);
+  --color-surface-muted: var(--ds-color-bg-muted);
+  --color-fg: var(--ds-color-text-primary);
+  --color-fg-muted: var(--ds-color-text-secondary);
+  --color-primary: var(--ds-color-action-primary);
+  --color-primary-fg: var(--ds-color-action-primary-text);
+  --color-border: var(--ds-color-border-default);
+  --color-focus: var(--ds-color-focus-ring);
+  --radius-control: var(--ds-radius-control);
+}
+
+/* Light mode (default) */
+:root,
+[data-mode="light"] {
+  --ds-color-bg-surface: #ffffff;
+  --ds-color-bg-muted: #f4f4f5;
+  --ds-color-text-primary: #18181b;
+  --ds-color-text-secondary: #52525b;
+  --ds-color-action-primary: #4338ca;
+  --ds-color-action-primary-text: #ffffff;
+  --ds-color-border-default: #d4d4d8;
+  --ds-color-focus-ring: #4338ca;
+  --ds-radius-control: 0.375rem;
+}
+
+/* Dark mode */
+[data-mode="dark"] {
+  --ds-color-bg-surface: #18181b;
+  --ds-color-bg-muted: #27272a;
+  --ds-color-text-primary: #fafafa;
+  --ds-color-text-secondary: #a1a1aa;
+  --ds-color-action-primary: #a5b4fc;
+  --ds-color-action-primary-text: #1e1b4b;
+  --ds-color-border-default: #3f3f46;
+  --ds-color-focus-ring: #a5b4fc;
+  --ds-radius-control: 0.375rem;
+}
