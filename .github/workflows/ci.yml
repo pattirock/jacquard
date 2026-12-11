@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, typecheck, test and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Full history so Turborepo can compare against the base branch (--affected).
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4 # reads the version from "packageManager" in package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        # Until pnpm-lock.yaml is committed, install without a frozen lockfile.
+        # Once it exists, CI always uses the exact versions in the lockfile.
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            pnpm install --frozen-lockfile
+          else
+            echo "::warning::pnpm-lock.yaml not found. Run 'pnpm install' locally and commit the lockfile."
+            pnpm install --no-frozen-lockfile
+          fi
+
+      - name: Check formatting
+        run: pnpm format:check
+
+      - name: Lint, typecheck, test and build (affected packages)
+        if: github.event_name == 'pull_request'
+        # Only packages changed in this PR and the packages that depend on them.
+        run: pnpm turbo run lint typecheck test build --affected
+
+      - name: Lint, typecheck, test and build (all packages)
+        if: github.event_name == 'push'
+        run: pnpm turbo run lint typecheck test build

@@ -1,0 +1,9 @@
+{
+  "name": "@repo/tsconfig",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared TypeScript configurations for the Jacquard monorepo (internal, never published).",
+  "files": [
+    "*.json"
+  ]
+}

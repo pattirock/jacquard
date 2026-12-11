@@ -1,0 +1,23 @@
+{
+  "name": "jacquard",
+  "private": true,
+  "type": "module",
+  "description": "A multi-brand design system for React 19: design tokens, accessible headless primitives and components, built with Tailwind CSS v4 and React Server Components support.",
+  "license": "MIT",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "catalog:",
+    "turbo": "catalog:"
+  }
+}
