@@ -4,7 +4,7 @@ Accessible React 19 components for [Jacquard](../../README.md), styled with Tail
 compatible with React Server Components.
 
 > [!NOTE]
-> Not published to npm yet. Phase 1 ships the build pipeline and the first component, `Button`.
+> Not published to npm yet. Available so far: Button, Input, Textarea, Label, Field, Checkbox and Switch.
 
 ## Requirements
 
@@ -61,6 +61,44 @@ export default function Page() {
 | `type`    | native `type`; defaults to `"button"` so it never submits a form by accident | `"button"`  |
 
 All native `<button>` props are supported, including `ref` (a regular prop in React 19).
+
+### Forms: Field, Input, Textarea, Label
+
+`Field` lays out a control with its label, description and error, and wires the ARIA for you:
+`id`/`htmlFor`, `aria-describedby` (description + error), `aria-invalid` and `required`.
+
+```tsx
+<Field label="Email" description="We only use it to reply." error={errors.email} required>
+  <Input name="email" type="email" />
+</Field>
+```
+
+`Field` takes exactly one control as its child. It works in Server Components, so forms with
+Server Actions keep their accessibility wiring without client JavaScript.
+
+### Checkbox and Switch
+
+```tsx
+<Checkbox name="terms">I accept the terms</Checkbox>
+<Checkbox indeterminate>Select all</Checkbox>
+
+<Switch name="newsletter" onCheckedChange={(on) => save(on)}>
+  Subscribe to the newsletter
+</Switch>
+```
+
+|            | Checkbox                                    | Switch                                             |
+| ---------- | ------------------------------------------- | -------------------------------------------------- |
+| Use it for | Choices confirmed with a submit button      | Settings that apply immediately                    |
+| Element    | Native `<input type="checkbox">`            | `<button role="switch" aria-checked>`              |
+| State      | `checked` + `onChange`, or `defaultChecked` | `checked` + `onCheckedChange`, or `defaultChecked` |
+| Forms      | Native                                      | Submits `name=value` (default `"on"`) while on     |
+| Extra      | `indeterminate` (announced as "mixed")      | `required` → `aria-required`                       |
+
+Both are client components (`"use client"`) and can be used directly from Server Components.
+Their children are the visible label; inside `Field`, omit Field's `label` and use
+`description`/`error` only. `className` styles the outer label; every other prop, including `ref`,
+goes to the control.
 
 ## Theming
 

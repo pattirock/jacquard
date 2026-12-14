@@ -28,6 +28,8 @@
   --color-primary: var(--ds-color-action-primary);
   --color-primary-fg: var(--ds-color-action-primary-text);
   --color-border: var(--ds-color-border-default);
+  --color-border-strong: var(--ds-color-border-strong);
+  --color-danger: var(--ds-color-feedback-danger);
   --color-focus: var(--ds-color-focus-ring);
   --radius-control: var(--ds-radius-control);
 }
@@ -41,7 +43,9 @@
   --ds-color-text-secondary: #52525b;
   --ds-color-action-primary: #4338ca;
   --ds-color-action-primary-text: #ffffff;
-  --ds-color-border-default: #d4d4d8;
+  --ds-color-border-default: #d4d4d8; /* decorative only: 1.5:1 */
+  --ds-color-border-strong: #71717a; /* form controls: 4.8:1 (WCAG 1.4.11) */
+  --ds-color-feedback-danger: #b91c1c; /* 6.5:1 */
   --ds-color-focus-ring: #4338ca;
   --ds-radius-control: 0.375rem;
 }
@@ -54,7 +58,9 @@
   --ds-color-text-secondary: #a1a1aa;
   --ds-color-action-primary: #a5b4fc;
   --ds-color-action-primary-text: #1e1b4b;
-  --ds-color-border-default: #3f3f46;
+  --ds-color-border-default: #3f3f46; /* decorative only: 1.7:1 */
+  --ds-color-border-strong: #71717a; /* form controls: 3.7:1 (WCAG 1.4.11) */
+  --ds-color-feedback-danger: #f87171; /* 6.4:1 */
   --ds-color-focus-ring: #a5b4fc;
   --ds-radius-control: 0.375rem;
 }

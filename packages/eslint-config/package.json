@@ -5,10 +5,12 @@
   "description": "Shared ESLint flat config for the Jacquard monorepo (internal, never published).",
   "type": "module",
   "exports": {
-    ".": "./index.js"
+    ".": "./index.js",
+    "./react": "./react.js"
   },
   "dependencies": {
     "@eslint/js": "catalog:",
+    "eslint-plugin-react-hooks": "catalog:",
     "globals": "catalog:",
     "typescript-eslint": "catalog:"
   },

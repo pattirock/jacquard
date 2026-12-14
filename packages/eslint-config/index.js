@@ -5,7 +5,7 @@ import tseslint from "typescript-eslint";
 /**
  * Base flat config shared by every package in the monorepo.
  * Packages re-export it from their own eslint.config.js and extend it when needed
- * (for example, React Hooks rules will be added to @pmateos/ui in Phase 2, with the first hook).
+ * (React packages use "@repo/eslint-config/react", which adds the Rules of Hooks).
  *
  * @type {import("eslint").Linter.Config[]}
  */

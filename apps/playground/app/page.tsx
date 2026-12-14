@@ -1,6 +1,6 @@
 // A Server Component: no "use client" here. If @pmateos/ui ever shipped a broken
 // client boundary or a hook in a shared component, `next build` would fail.
-import { Button } from "@pmateos/ui";
+import { Button, Checkbox, Field, Input, Switch, Textarea } from "@pmateos/ui";
 
 import { Counter } from "./counter";
 
@@ -44,6 +44,44 @@ export default function Home() {
             <a href="https://github.com/pattirock/jacquard">View on GitHub (asChild link)</a>
           </Button>
         </div>
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <h2 className="text-xl font-semibold">Form controls (Server Component)</h2>
+        <p className="text-fg-muted">
+          Field, Input and Textarea render on the server. Checkbox and Switch are client components
+          (<code>&quot;use client&quot;</code>) used from this Server Component.
+        </p>
+        <form className="flex max-w-md flex-col gap-5">
+          <Field label="Name" required>
+            <Input name="name" autoComplete="name" />
+          </Field>
+          <Field
+            label="Email"
+            description="We only use it to reply to you."
+            error="Enter a valid email address."
+          >
+            <Input name="email" type="email" defaultValue="not-an-email" />
+          </Field>
+          <Field label="Message">
+            <Textarea name="message" placeholder="How can we help?" />
+          </Field>
+          <Field description="Weekly, no spam.">
+            <Switch name="newsletter">Subscribe to the newsletter</Switch>
+          </Field>
+          <div className="flex flex-col gap-2">
+            <Checkbox indeterminate>Select all topics</Checkbox>
+            <Checkbox name="topics" value="tokens" defaultChecked>
+              Design tokens
+            </Checkbox>
+            <Checkbox name="topics" value="a11y">
+              Accessibility
+            </Checkbox>
+          </div>
+          <div>
+            <Button type="submit">Send</Button>
+          </div>
+        </form>
       </section>
 
       <section className="flex flex-col gap-4">
