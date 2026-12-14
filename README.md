@@ -97,6 +97,10 @@ pnpm --filter docs dev   # Storybook on http://localhost:6006 (after pnpm build)
 
 All tasks run through Turborepo, so they are cached and only re-run when their inputs change.
 
+## Releasing
+
+Packages are versioned with Changesets and released through npm staged publishing from GitHub Actions, with no stored tokens. See [RELEASING.md](RELEASING.md).
+
 ## Decisions
 
 Architecture Decision Records live in [`docs/adr`](docs/adr) (cross-cutting) and in each
