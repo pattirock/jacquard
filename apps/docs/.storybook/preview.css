@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+/* Exactly what a consumer of Jacquard writes (packages/ui ADR-001). */
+@import "@pmateos/tokens/theme.css";
+@source "../node_modules/@pmateos/ui/dist";
+
+/* Stories are rendered on the themed surface, in light and dark mode. */
+body {
+  background-color: var(--ds-color-bg-surface);
+  color: var(--ds-color-text-primary);
+}

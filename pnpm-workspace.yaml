@@ -53,3 +53,15 @@ catalog:
 
   # Apps
   next: ^16.0.0
+
+  # Documentation (Storybook)
+  storybook: ^9.1.5
+  "@storybook/react-vite": ^9.1.5
+  "@storybook/addon-docs": ^9.1.5
+  "@storybook/addon-a11y": ^9.1.5
+  vite: ^7.1.0
+  "@tailwindcss/vite": ^4.1.11
+
+  # Browser testing
+  "@playwright/test": ^1.55.0
+  "@axe-core/playwright": ^4.10.2

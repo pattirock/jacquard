@@ -1,0 +1,46 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Theming" />
+
+# Theming
+
+Jacquard themes with CSS variables. Components use Tailwind utilities such as `bg-primary`, which
+point to runtime variables such as `--ds-color-action-primary`. Changing the values of those
+variables re-themes everything below, with no component changes and no CSS-in-JS.
+
+## Modes
+
+Set `data-mode` on any ancestor. Overlays render in a portal at the end of `<body>`, so set it on
+`<html>` for app-wide themes:
+
+```html
+<html data-mode="dark">
+  …
+</html>
+```
+
+| Mode                     | Status                                 |
+| ------------------------ | -------------------------------------- |
+| `light`                  | Default                                |
+| `dark`                   | Available                              |
+| High contrast and brands | Coming with Project 2 (token pipeline) |
+
+## Semantic tokens
+
+| Utility                | Use                                           |
+| ---------------------- | --------------------------------------------- |
+| `bg-surface`           | Page and component backgrounds                |
+| `bg-surface-muted`     | Subtle backgrounds (secondary buttons, hover) |
+| `text-fg`              | Primary text                                  |
+| `text-fg-muted`        | Secondary text, help text                     |
+| `bg-primary`           | Primary actions, selected states              |
+| `text-primary-fg`      | Text and icons on `bg-primary`                |
+| `border-border`        | Decorative borders and separators (1.5:1)     |
+| `border-border-strong` | Form control borders (≥ 3:1, WCAG 1.4.11)     |
+| `text-danger`          | Errors                                        |
+| `outline-focus`        | Focus ring                                    |
+| `bg-scrim`             | Backdrop behind modals                        |
+| `rounded-control`      | Corner radius of controls                     |
+
+Never use raw palette utilities (`bg-indigo-700`) in components: a test in `@pmateos/ui` guards
+it.

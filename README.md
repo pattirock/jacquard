@@ -51,6 +51,12 @@ Internal tooling (never published): [`@repo/tsconfig`](packages/tsconfig) and
 | 3 · Accessible headless primitives | Focus management, roving tabindex, ARIA, keyboard-only E2E tests              | Planned     |
 | 4 · Adoption audit CLI             | Measures design system adoption in other codebases (separate repository)      | Planned     |
 
+## Documentation
+
+[`apps/docs`](apps/docs) is Jacquard's Storybook: stories for every component, usage guidelines
+("When to use / When not to use") and theming docs, with a light/dark toolbar. CI checks every
+story in a real browser with axe (colour contrast included) and visual regression.
+
 ## Getting started
 
 Requirements: Node.js 22 (see `.nvmrc`) and pnpm (the version is pinned in `packageManager`;
@@ -63,6 +69,7 @@ pnpm typecheck   # TypeScript in every package
 pnpm test        # Tests in every package
 pnpm build       # Builds packages in dependency order
 pnpm format      # Prettier
+pnpm --filter docs dev   # Storybook on http://localhost:6006 (after pnpm build)
 ```
 
 All tasks run through Turborepo, so they are cached and only re-run when their inputs change.

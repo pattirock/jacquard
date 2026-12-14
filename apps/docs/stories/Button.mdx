@@ -1,0 +1,37 @@
+import { Controls, Meta, Primary, Stories } from "@storybook/addon-docs/blocks";
+
+import * as ButtonStories from "./Button.stories";
+
+<Meta of={ButtonStories} />
+
+# Button
+
+Triggers an action: saving, submitting, opening a dialog.
+
+<Primary />
+
+<Controls />
+
+## When to use
+
+- **`primary`** for the main action of a view or form. Ideally one per view.
+- **`secondary`** for alternative actions next to a primary one ("Cancel", "Back").
+- **`ghost`** for low-emphasis actions in toolbars or dense UI.
+- **`asChild`** with a link when it navigates but must look like a button.
+
+## When not to use
+
+- To navigate between pages: use a link (`<Button asChild><a href>`) so it behaves like one
+  (open in new tab, right click, correct announcement).
+- For on/off settings: use `Switch`.
+- With only an icon and no `aria-label`: icon buttons always need an accessible name.
+
+## Accessibility
+
+- Renders a native `<button>` with `type="button"` by default, so it never submits a form by
+  accident. Pass `type="submit"` explicitly when it should.
+- Keyboard: Tab to focus, Enter or Space to activate. Visible focus ring in every mode.
+- `disabled` removes it from the tab order. If users need to discover why an action is
+  unavailable, keep it enabled and explain instead.
+
+<Stories includePrimary={false} />

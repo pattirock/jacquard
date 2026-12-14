@@ -1,0 +1,41 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+
+import * as ToastStories from "./Toast.stories";
+
+<Meta of={ToastStories} />
+
+# Toast
+
+A brief, non-blocking message about something that just happened.
+
+<Canvas of={ToastStories.Examples} />
+
+## When to use
+
+- **Confirming an action** that has no other visible result ("Changes saved").
+- **Background events** the user should know about ("Upload failed").
+
+## When not to use
+
+- Errors the user must fix in a form: show them next to the field with `Field`'s `error`.
+- Decisions or critical information: use `Dialog` or inline content. Toasts disappear.
+- More than one line of text or actions the user must take: they may close before the user
+  reads them.
+
+## Accessibility
+
+- Toasts are announced without moving focus. `danger` toasts are announced immediately;
+  default ones wait until the user is idle.
+- F8 moves focus to the notifications region, so keyboard users can reach the dismiss button.
+- Toasts pause while hovered or focused and close after 5 seconds (configurable with
+  `duration`).
+
+## Usage
+
+Mount `<Toaster />` once, near the root of the app, then call `toast()` from any client-side
+event handler:
+
+```tsx
+toast({ title: "Changes saved" });
+toast({ title: "Upload failed", description: "Try again later.", variant: "danger" });
+```

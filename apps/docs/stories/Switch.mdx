@@ -1,0 +1,33 @@
+import { Controls, Meta, Primary, Stories } from "@storybook/addon-docs/blocks";
+
+import * as SwitchStories from "./Switch.stories";
+
+<Meta of={SwitchStories} />
+
+# Switch
+
+An on/off toggle that takes effect immediately.
+
+<Primary />
+
+<Controls />
+
+## When to use
+
+- Settings that apply **as soon as they change**: "Enable notifications", "Dark mode".
+
+## When not to use
+
+- Choices that only take effect after pressing a submit button: use `Checkbox`.
+- Choosing between two options that are not "on" and "off" ("Monthly / Yearly"): use radio
+  buttons or `Tabs`.
+
+## Accessibility
+
+- A `<button role="switch" aria-checked>`: announced as a switch that is on or off. Space and
+  Enter toggle it.
+- With `name`, it submits `name=value` (default `"on"`) while on, like a checkbox.
+- `required` is announced with `aria-required`; native validation does not apply to buttons.
+- The on state is shown by thumb position and colour, never by colour alone.
+
+<Stories includePrimary={false} />
