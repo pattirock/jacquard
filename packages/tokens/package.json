@@ -1,9 +1,24 @@
 {
   "name": "@pmateos/tokens",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Design tokens for Jacquard, exposed as CSS variables for Tailwind CSS v4.",
   "license": "MIT",
+  "author": "Patricia Mateos",
+  "homepage": "https://jacquard-eta.vercel.app",
+  "bugs": "https://github.com/pattirock/jacquard/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pattirock/jacquard.git",
+    "directory": "packages/tokens"
+  },
+  "keywords": [
+    "design-tokens",
+    "design-system",
+    "tailwindcss",
+    "tailwindcss-v4",
+    "css-variables",
+    "theming"
+  ],
   "type": "module",
   "exports": {
     "./theme.css": "./src/theme.css"
@@ -21,5 +36,8 @@
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
     "eslint": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

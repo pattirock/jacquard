@@ -1,9 +1,25 @@
 {
   "name": "@pmateos/ui",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Accessible React 19 components for Jacquard, styled with Tailwind CSS v4 and compatible with React Server Components.",
   "license": "MIT",
+  "author": "Patricia Mateos",
+  "homepage": "https://jacquard-eta.vercel.app",
+  "bugs": "https://github.com/pattirock/jacquard/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pattirock/jacquard.git",
+    "directory": "packages/ui"
+  },
+  "keywords": [
+    "react",
+    "react-19",
+    "design-system",
+    "components",
+    "accessibility",
+    "tailwindcss",
+    "react-server-components"
+  ],
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -18,7 +34,11 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "src",
+    "!src/**/*.test.ts",
+    "!src/**/*.test.tsx",
+    "!src/test-utils"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -26,10 +46,11 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --coverage",
-    "check:dist": "node scripts/check-client-directives.mjs && publint --strict && attw --pack . --profile esm-only"
+    "check:dist": "node scripts/check-client-directives.mjs && publint --strict && attw --pack . --profile esm-only",
+    "prepack": "pnpm run build"
   },
   "dependencies": {
-    "@pmateos/tokens": "workspace:*",
+    "@pmateos/tokens": "workspace:^",
     "@radix-ui/react-dialog": "catalog:",
     "@radix-ui/react-slot": "catalog:",
     "@radix-ui/react-tabs": "catalog:",
@@ -61,5 +82,8 @@
     "react-dom": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

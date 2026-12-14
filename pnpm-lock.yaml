@@ -274,7 +274,7 @@ importers:
   packages/ui:
     dependencies:
       '@pmateos/tokens':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../tokens
       '@radix-ui/react-dialog':
         specifier: 'catalog:'
