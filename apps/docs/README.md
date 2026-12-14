@@ -1,5 +1,7 @@
 # docs
 
+**Live: [jacquard-eta.vercel.app](https://jacquard-eta.vercel.app)**
+
 Jacquard's Storybook: component stories, usage guidelines ("When to use / When not to use") and
 theming docs. Like `apps/playground`, it consumes the **compiled** packages, exactly as an
 external project would.
@@ -43,3 +45,5 @@ between operating systems:
 1. In Vercel, **Add New → Project** and import `pattirock/jacquard`.
 2. Set **Root Directory** to `apps/docs`. Vercel reads the rest from `vercel.json`.
 3. Deploy. Every PR then gets a preview URL automatically.
+
+Production (`main`) is deployed at https://jacquard-eta.vercel.app.

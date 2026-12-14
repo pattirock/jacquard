@@ -3,6 +3,8 @@
 Accessible React 19 components for [Jacquard](../../README.md), styled with Tailwind CSS v4 and
 compatible with React Server Components.
 
+**Docs and live examples: [Storybook](https://jacquard-eta.vercel.app)**
+
 > [!NOTE]
 > Not published to npm yet. Available so far: Button, Input, Textarea, Select, Label, Field, Checkbox,
 > Switch, Dialog, Tooltip, Tabs, Toast and DataTable.
