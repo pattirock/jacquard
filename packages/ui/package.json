@@ -26,7 +26,11 @@
   },
   "dependencies": {
     "@pmateos/tokens": "workspace:*",
+    "@radix-ui/react-dialog": "catalog:",
     "@radix-ui/react-slot": "catalog:",
+    "@radix-ui/react-tabs": "catalog:",
+    "@radix-ui/react-toast": "catalog:",
+    "@radix-ui/react-tooltip": "catalog:",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
     "tailwind-merge": "catalog:"
