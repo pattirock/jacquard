@@ -5,7 +5,7 @@ compatible with React Server Components.
 
 > [!NOTE]
 > Not published to npm yet. Available so far: Button, Input, Textarea, Select, Label, Field, Checkbox,
-> Switch, Dialog, Tooltip, Tabs and Toast.
+> Switch, Dialog, Tooltip, Tabs, Toast and DataTable.
 
 ## Requirements
 
@@ -175,6 +175,34 @@ toast({ title: "Upload failed", description: "Try again later.", variant: "dange
 `danger` toasts are announced immediately; default ones wait for the user to be idle. F8 moves
 focus to the notifications region.
 
+### DataTable
+
+Imported from its own entry point, so apps without tables never bundle TanStack Table:
+
+```tsx
+"use client";
+import { createColumnHelper, DataTable } from "@pmateos/ui/data-table";
+
+const column = createColumnHelper<Person>();
+const columns = [
+  column.accessor("name", { header: "Name" }),
+  column.accessor("role", { header: "Role", enableSorting: false }),
+  column.accessor("age", { header: "Age" }),
+];
+
+<DataTable
+  data={people}
+  columns={columns}
+  caption="Team"
+  defaultSorting={[{ id: "name", desc: false }]}
+/>;
+```
+
+A semantic `<table>`: `caption` (required) names it, headers are `<th scope="col">`, sortable
+headers are buttons and expose `aria-sort`. Sorting can be controlled (`sorting` +
+`onSortingChange`). Column definitions contain functions, so define them in a client component and
+pass the data from the server ([ADR-004](docs/adr/004-data-table.md)).
+
 > Overlays (Dialog, Tooltip, Toast) render in a portal at the end of `<body>`, so they follow
 > `data-mode` on `<html>`.
 
@@ -199,3 +227,4 @@ pnpm --filter @pmateos/ui check:dist   # "use client" check, publint, are-the-ty
 - [ADR-001 · Shipping CSS with Tailwind CSS v4](docs/adr/001-css-distribution.md)
 - [ADR-002 · React Server Components compatibility](docs/adr/002-react-server-components.md)
 - [ADR-003 · Radix as a temporary base until @pmateos/primitives](docs/adr/003-radix-temporary-base.md)
+- [ADR-004 · DataTable on TanStack Table, in its own entry point](docs/adr/004-data-table.md)

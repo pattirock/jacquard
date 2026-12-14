@@ -36,6 +36,9 @@ catalog:
   "@radix-ui/react-toast": ^1.2.14
   "@radix-ui/react-tooltip": ^1.2.7
 
+  # Data
+  "@tanstack/react-table": ^8.21.3
+
   # Testing
   vitest: ^3.2.4
   "@vitest/coverage-v8": ^3.2.4

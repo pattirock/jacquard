@@ -18,6 +18,15 @@ import {
 } from "@pmateos/ui";
 
 import { Counter, ToastDemo } from "./counter";
+import { TeamTable, type TeamMember } from "./team-table";
+
+// In a real app this would come from a database or an API, fetched on the server.
+const team: TeamMember[] = [
+  { id: "1", name: "Lucía", role: "Design System Engineer", location: "Madrid", since: 2021 },
+  { id: "2", name: "Marc", role: "Product Designer", location: "Barcelona", since: 2019 },
+  { id: "3", name: "Ana", role: "Accessibility Specialist", location: "Valencia", since: 2023 },
+  { id: "4", name: "Diego", role: "Frontend Engineer", location: "Sevilla", since: 2020 },
+];
 
 const variants = ["primary", "secondary", "ghost"] as const;
 const sizes = ["sm", "md", "lg"] as const;
@@ -142,6 +151,15 @@ export default function Home() {
           <TabsContent value="primitives">Headless, accessible behaviour (Project 3).</TabsContent>
           <TabsContent value="ui">Styled React 19 components.</TabsContent>
         </Tabs>
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <h2 className="text-xl font-semibold">Data table</h2>
+        <p className="text-fg-muted">
+          Imported from <code>@pmateos/ui/data-table</code>. Data comes from this Server Component;
+          the columns live in a client component.
+        </p>
+        <TeamTable members={team} />
       </section>
 
       <section className="flex flex-col gap-4">
