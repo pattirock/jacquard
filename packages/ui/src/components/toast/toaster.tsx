@@ -16,6 +16,8 @@ export interface ToasterProps {
    * shortcut that focuses it (F8).
    */
   label?: string;
+  /** Word announced before each toast's content by screen readers. */
+  toastLabel?: string;
   /** Accessible label of each toast's close button. */
   dismissLabel?: string;
 }
@@ -26,12 +28,14 @@ export interface ToasterProps {
  */
 export function Toaster({
   label = "Notifications ({hotkey})",
+  toastLabel = "Notification",
   dismissLabel = "Dismiss",
 }: ToasterProps) {
   const toasts = useSyncExternalStore(subscribeToToasts, getToasts, getServerToasts);
 
   return (
-    <ToastPrimitive.Provider label={label} swipeDirection="right">
+    // Radix: Provider's label names each toast; Viewport's label names the region.
+    <ToastPrimitive.Provider label={toastLabel} swipeDirection="right">
       {toasts.map((item) => (
         <ToastPrimitive.Root
           key={item.id}
@@ -65,7 +69,10 @@ export function Toaster({
           </ToastPrimitive.Close>
         </ToastPrimitive.Root>
       ))}
-      <ToastPrimitive.Viewport className="fixed right-0 bottom-0 z-50 flex w-full max-w-sm flex-col gap-2 p-4 outline-none" />
+      <ToastPrimitive.Viewport
+        label={label}
+        className="fixed right-0 bottom-0 z-50 flex w-full max-w-sm flex-col gap-2 p-4 outline-none"
+      />
     </ToastPrimitive.Provider>
   );
 }

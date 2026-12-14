@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { axeViolations } from "../../test-utils/axe.js";
@@ -24,6 +24,10 @@ function renderTabs(props: Partial<TabsProps> = {}) {
 }
 
 const tab = (name: string) => screen.getByRole("tab", { name });
+
+// Radix moves roving focus inside a setTimeout, so keyboard assertions must wait.
+const expectFocusOn = (name: string) =>
+  waitFor(() => expect(document.activeElement).toBe(tab(name)));
 
 describe("Tabs", () => {
   it("renders a named tablist and shows the default panel", () => {
@@ -51,21 +55,21 @@ describe("Tabs", () => {
     expect(screen.getByRole("tabpanel").textContent).toBe("Component docs");
   });
 
-  it("moves focus and selection with the arrow keys", () => {
+  it("moves focus and selection with the arrow keys", async () => {
     renderTabs();
     tab("Tokens").focus();
 
     fireEvent.keyDown(tab("Tokens"), { key: "ArrowRight" });
-    expect(document.activeElement).toBe(tab("Components"));
+    await expectFocusOn("Components");
     expect(tab("Components").getAttribute("aria-selected")).toBe("true");
   });
 
-  it("skips disabled tabs and wraps around", () => {
+  it("skips disabled tabs and wraps around", async () => {
     renderTabs();
     tab("Components").focus();
 
     fireEvent.keyDown(tab("Components"), { key: "ArrowRight" });
-    expect(document.activeElement).toBe(tab("Tokens"));
+    await expectFocusOn("Tokens");
   });
 
   it("can be controlled", () => {
@@ -95,14 +99,14 @@ describe("Tabs", () => {
     expect(screen.getByRole("tabpanel").textContent).toBe("Panel B");
   });
 
-  it("supports vertical orientation", () => {
+  it("supports vertical orientation", async () => {
     renderTabs({ orientation: "vertical" });
     const list = screen.getByRole("tablist");
 
     expect(list.getAttribute("aria-orientation")).toBe("vertical");
     tab("Tokens").focus();
     fireEvent.keyDown(tab("Tokens"), { key: "ArrowDown" });
-    expect(document.activeElement).toBe(tab("Components"));
+    await expectFocusOn("Components");
   });
 
   it("has no axe violations", async () => {
