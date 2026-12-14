@@ -7,7 +7,8 @@ components, built with Tailwind CSS v4 and React Server Components support.**
 > swap them and the same components weave a different brand.
 
 > [!NOTE]
-> Work in progress. Base and composite components are in place (forms, Dialog, Tooltip, Tabs, Toast),
+> Work in progress. Base and composite components are in place (forms, Dialog, Tooltip, Tabs, Toast,
+> DataTable),
 > consumed by a real Next.js 16 app from Server and Client Components.
 > No package has been published to npm yet.
 
@@ -36,7 +37,7 @@ The reasoning behind this structure is recorded in
 | ------------------------------------ | ------------------------------------------------------------------------------- | ---------------------------------- |
 | [`@pmateos/tokens`](packages/tokens) | Design tokens exposed as `--ds-*` CSS variables and Tailwind `@theme` utilities | Minimal hand-written set (Phase 0) |
 | `@pmateos/primitives`                | Headless primitives: Combobox, Dialog, Tabs, Menu                               | Planned (Project 3)                |
-| [`@pmateos/ui`](packages/ui)         | Accessible, typed React 19 components                                           | 12 components (Phase 3)            |
+| [`@pmateos/ui`](packages/ui)         | Accessible, typed React 19 components                                           | 13 components (Phase 3)            |
 
 Internal tooling (never published): [`@repo/tsconfig`](packages/tsconfig) and
 [`@repo/eslint-config`](packages/eslint-config).

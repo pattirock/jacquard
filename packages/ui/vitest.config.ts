@@ -8,7 +8,13 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: ["src/**/*.{ts,tsx}"],
-      exclude: ["src/**/*.test.{ts,tsx}", "src/test-utils/**", "src/index.ts"],
+      exclude: [
+        "src/**/*.test.{ts,tsx}",
+        "src/test-utils/**",
+        // Entry points only re-export.
+        "src/index.ts",
+        "src/data-table/index.ts",
+      ],
       thresholds: {
         lines: 90,
         functions: 90,
