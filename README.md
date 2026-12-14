@@ -3,14 +3,18 @@
 **A multi-brand design system for React 19: design tokens, accessible headless primitives and
 components, built with Tailwind CSS v4 and React Server Components support.**
 
+[![@pmateos/ui on npm](https://img.shields.io/npm/v/@pmateos/ui?label=%40pmateos%2Fui)](https://www.npmjs.com/package/@pmateos/ui)
+[![@pmateos/tokens on npm](https://img.shields.io/npm/v/@pmateos/tokens?label=%40pmateos%2Ftokens)](https://www.npmjs.com/package/@pmateos/tokens)
+[![CI](https://github.com/pattirock/jacquard/actions/workflows/ci.yml/badge.svg)](https://github.com/pattirock/jacquard/actions/workflows/ci.yml)
+
 **[Storybook](https://jacquard-eta.vercel.app)** · [Architecture](#architecture) · [Decisions](#decisions)
 
 > Like a Jacquard loom — the first programmable loom — design tokens are the punch cards:
 > swap them and the same components weave a different brand.
 
 > [!NOTE]
-> Work in progress. v0.1.0 ships 13 components and the base tokens; brands and the Figma token
-> pipeline (Project 2) and Jacquard's own headless primitives (Project 3) come next.
+> Work in progress. The published packages ship 13 components and the base tokens; brands and the
+> Figma token pipeline (Project 2) and Jacquard's own headless primitives (Project 3) come next.
 
 ## Install
 
@@ -56,11 +60,11 @@ The reasoning behind this structure is recorded in
 
 ## Packages
 
-| Package                              | Description                                                                     | Status                             |
-| ------------------------------------ | ------------------------------------------------------------------------------- | ---------------------------------- |
-| [`@pmateos/tokens`](packages/tokens) | Design tokens exposed as `--ds-*` CSS variables and Tailwind `@theme` utilities | Minimal hand-written set (Phase 0) |
-| `@pmateos/primitives`                | Headless primitives: Combobox, Dialog, Tabs, Menu                               | Planned (Project 3)                |
-| [`@pmateos/ui`](packages/ui)         | Accessible, typed React 19 components                                           | 13 components (Phase 3)            |
+| Package                              | Description                                                                     | Status                            |
+| ------------------------------------ | ------------------------------------------------------------------------------- | --------------------------------- |
+| [`@pmateos/tokens`](packages/tokens) | Design tokens exposed as `--ds-*` CSS variables and Tailwind `@theme` utilities | On npm · minimal hand-written set |
+| `@pmateos/primitives`                | Headless primitives: Combobox, Dialog, Tabs, Menu                               | Planned (Project 3)               |
+| [`@pmateos/ui`](packages/ui)         | Accessible, typed React 19 components                                           | On npm · 13 components            |
 
 Internal tooling (never published): [`@repo/tsconfig`](packages/tsconfig) and
 [`@repo/eslint-config`](packages/eslint-config).
@@ -99,12 +103,22 @@ All tasks run through Turborepo, so they are cached and only re-run when their i
 
 ## Releasing
 
-Packages are versioned with Changesets and released through npm staged publishing from GitHub Actions, with no stored tokens. See [RELEASING.md](RELEASING.md).
+Each package is versioned independently with Changesets and has its own `CHANGELOG.md`. Releases are
+staged on npm from GitHub Actions through trusted publishing (no stored tokens, with provenance) and
+approved by a maintainer with 2FA. See [RELEASING.md](RELEASING.md) and
+[ADR-0002](docs/adr/0002-staged-releases.md).
 
 ## Decisions
 
 Architecture Decision Records live in [`docs/adr`](docs/adr) (cross-cutting) and in each
 package's own `docs/adr` folder (package-specific).
+
+- [ADR-0001 · Single monorepo for Jacquard](docs/adr/0001-single-monorepo.md)
+- [ADR-0002 · Releases through npm staged publishing](docs/adr/0002-staged-releases.md)
+- `@pmateos/ui`: [CSS with Tailwind v4](packages/ui/docs/adr/001-css-distribution.md) ·
+  [React Server Components](packages/ui/docs/adr/002-react-server-components.md) ·
+  [Radix as a temporary base](packages/ui/docs/adr/003-radix-temporary-base.md) ·
+  [DataTable](packages/ui/docs/adr/004-data-table.md)
 
 ## License
 

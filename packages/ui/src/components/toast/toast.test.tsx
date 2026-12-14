@@ -81,14 +81,42 @@ describe("Toaster", () => {
     expect(getToasts()).toEqual([]);
   });
 
-  it("passes its label to the notifications region", () => {
-    render(<Toaster label="Alerts" />);
+  it("passes regionLabel to the notifications region", () => {
+    render(<Toaster regionLabel="Alerts" />);
     act(() => {
       toast({ title: "Changes saved" });
     });
     // The exact element and role of the region are Radix internals; what Jacquard
     // guarantees is that the label it receives reaches that region.
     expect(screen.getByLabelText("Alerts")).toBeTruthy();
+  });
+
+  it("names the region with a default label that includes the hotkey", () => {
+    render(<Toaster />);
+    expect(screen.getByLabelText("Notifications (F8)")).toBeTruthy();
+  });
+
+  describe("deprecated label prop", () => {
+    it("still names the region and warns once", () => {
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+      render(<Toaster label="Alerts" />);
+      cleanup();
+      render(<Toaster label="Alerts" />);
+
+      expect(screen.getByLabelText("Alerts")).toBeTruthy();
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(warn.mock.calls[0]?.[0]).toContain("regionLabel");
+      warn.mockRestore();
+    });
+
+    it("loses to regionLabel when both are set", () => {
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+      render(<Toaster label="Old" regionLabel="New" />);
+
+      expect(screen.getByLabelText("New")).toBeTruthy();
+      expect(screen.queryByLabelText("Old")).toBeNull();
+      warn.mockRestore();
+    });
   });
 
   it("styles danger toasts differently", () => {
