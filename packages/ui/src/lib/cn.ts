@@ -18,6 +18,8 @@ const twMerge = extendTailwindMerge({
         "primary",
         "primary-fg",
         "border",
+        "border-strong",
+        "danger",
         "focus",
       ],
       radius: ["control"],
