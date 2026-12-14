@@ -9,10 +9,31 @@ components, built with Tailwind CSS v4 and React Server Components support.**
 > swap them and the same components weave a different brand.
 
 > [!NOTE]
-> Work in progress. Base and composite components are in place (forms, Dialog, Tooltip, Tabs, Toast,
-> DataTable),
-> consumed by a real Next.js 16 app from Server and Client Components.
-> No package has been published to npm yet.
+> Work in progress. v0.1.0 ships 13 components and the base tokens; brands and the Figma token
+> pipeline (Project 2) and Jacquard's own headless primitives (Project 3) come next.
+
+## Install
+
+```bash
+pnpm add @pmateos/ui @pmateos/tokens
+```
+
+```css
+/* Your Tailwind CSS v4 entry file */
+@import "tailwindcss";
+@import "@pmateos/tokens/theme.css";
+@source "../node_modules/@pmateos/ui/dist";
+```
+
+```tsx
+import { Button } from "@pmateos/ui";
+
+export default function Page() {
+  return <Button>Save changes</Button>;
+}
+```
+
+See the [Storybook](https://jacquard-eta.vercel.app) for every component and its guidelines.
 
 ## Architecture
 
