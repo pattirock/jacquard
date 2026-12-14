@@ -3,6 +3,8 @@
 **A multi-brand design system for React 19: design tokens, accessible headless primitives and
 components, built with Tailwind CSS v4 and React Server Components support.**
 
+**[Storybook](https://jacquard-eta.vercel.app)** · [Architecture](#architecture) · [Decisions](#decisions)
+
 > Like a Jacquard loom — the first programmable loom — design tokens are the punch cards:
 > swap them and the same components weave a different brand.
 
@@ -53,7 +55,7 @@ Internal tooling (never published): [`@repo/tsconfig`](packages/tsconfig) and
 
 ## Documentation
 
-[`apps/docs`](apps/docs) is Jacquard's Storybook: stories for every component, usage guidelines
+[`apps/docs`](apps/docs) is Jacquard's Storybook, **deployed at [jacquard-eta.vercel.app](https://jacquard-eta.vercel.app)**: stories for every component, usage guidelines
 ("When to use / When not to use") and theming docs, with a light/dark toolbar. CI checks every
 story in a real browser with axe (colour contrast included) and visual regression.
 
