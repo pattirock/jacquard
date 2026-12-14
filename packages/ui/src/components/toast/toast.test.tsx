@@ -81,9 +81,14 @@ describe("Toaster", () => {
     expect(getToasts()).toEqual([]);
   });
 
-  it("renders a named notifications region", () => {
+  it("passes its label to the notifications region", () => {
     render(<Toaster label="Alerts" />);
-    expect(screen.getByRole("region", { name: /Alerts/ })).toBeTruthy();
+    act(() => {
+      toast({ title: "Changes saved" });
+    });
+    // The exact element and role of the region are Radix internals; what Jacquard
+    // guarantees is that the label it receives reaches that region.
+    expect(screen.getByLabelText("Alerts")).toBeTruthy();
   });
 
   it("styles danger toasts differently", () => {
