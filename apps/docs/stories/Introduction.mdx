@@ -1,0 +1,39 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# Jacquard
+
+A multi-brand design system for React 19, built with Tailwind CSS v4 and compatible with React
+Server Components.
+
+> Like a Jacquard loom, the first programmable loom, design tokens are the punch cards: swap them
+> and the same components weave a different brand.
+
+## Packages
+
+| Package                  | What it is                                                      |
+| ------------------------ | --------------------------------------------------------------- |
+| `@pmateos/tokens`        | Design tokens as `--ds-*` CSS variables and Tailwind utilities  |
+| `@pmateos/ui`            | Accessible, typed React 19 components                           |
+| `@pmateos/ui/data-table` | DataTable, in its own entry point so other apps never bundle it |
+
+## Principles
+
+- **Accessible by default.** Every component is tested with axe and with the keyboard, and these
+  docs are checked in a real browser in light and dark mode, colour contrast included.
+- **Semantic tokens only.** Components never use raw colours: they use `bg-surface`, `text-fg`,
+  `bg-primary`… so themes change without touching components.
+- **Server first.** Components without state render as Server Components. Interactive ones are
+  client components that you can still use from the server.
+- **Native when native is enough.** Input, Textarea, Select and Checkbox are native elements.
+
+## Setup
+
+```css
+@import "tailwindcss";
+@import "@pmateos/tokens/theme.css";
+@source "../node_modules/@pmateos/ui/dist";
+```
+
+Use the **Mode** toolbar above to switch every story between light and dark.

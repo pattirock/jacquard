@@ -4,3 +4,5 @@ storybook-static/
 .turbo/
 .next/
 pnpm-lock.yaml
+test-results/
+playwright-report/

@@ -1,0 +1,52 @@
+import { Canvas, Meta, Stories } from "@storybook/addon-docs/blocks";
+
+import * as DataTableStories from "./DataTable.stories";
+
+<Meta of={DataTableStories} />
+
+# DataTable
+
+Tabular data with sortable columns, built on TanStack Table. Imported from its own entry point,
+`@pmateos/ui/data-table`, so apps without tables never bundle it.
+
+<Canvas of={DataTableStories.Default} />
+
+## When to use
+
+- **Comparing records across the same attributes** (name, status, date…).
+- When users need to **sort** to find what they are looking for.
+
+## When not to use
+
+- Layout: never use tables to position content.
+- A few items with one or two attributes: a list is easier to scan, especially on mobile.
+- Spreadsheet-like editing with cell-by-cell keyboard navigation: that is an interactive grid,
+  a different pattern.
+
+## Accessibility
+
+- A real `<table>`: `caption` (required) names it, headers are `<th scope="col">`.
+- Sortable headers are buttons (Tab, then Enter or Space) and expose the current order with
+  `aria-sort` ("ascending", "descending" or "none").
+- Use `hideCaption` when a visible heading already describes the table; it stays available to
+  screen readers.
+
+## Usage
+
+```tsx
+"use client";
+import { createColumnHelper, DataTable } from "@pmateos/ui/data-table";
+
+const column = createColumnHelper<Person>();
+const columns = [
+  column.accessor("name", { header: "Name" }),
+  column.accessor("role", { header: "Role", enableSorting: false }),
+];
+
+<DataTable data={people} columns={columns} caption="Team" />;
+```
+
+Column definitions contain functions, so define them in a client component and fetch the data on
+the server.
+
+<Stories includePrimary={false} />

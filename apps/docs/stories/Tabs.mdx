@@ -1,0 +1,35 @@
+import { Canvas, Meta, Stories } from "@storybook/addon-docs/blocks";
+
+import * as TabsStories from "./Tabs.stories";
+
+<Meta of={TabsStories} />
+
+# Tabs
+
+Switches between related views in the same place, one at a time.
+
+<Canvas of={TabsStories.Default} />
+
+## When to use
+
+- **Related content of the same level** that users compare or move between (Overview / Activity
+  / Settings of one project).
+- When showing all sections at once would make the page too long.
+
+## When not to use
+
+- Steps that must be completed in order: use a stepper or separate pages.
+- Navigation between pages with their own URLs: use links.
+- Content users need to see at the same time: put it side by side.
+
+## Accessibility
+
+- Follows the WAI-ARIA tabs pattern: `tablist`, `tab` and `tabpanel`, each tab linked to its
+  panel.
+- Tab moves into the tab list and then to the panel. Inside the list, arrow keys move between
+  tabs (Up/Down when vertical), wrapping around, and Home/End jump to the ends. Focusing a tab
+  selects it.
+- Disabled tabs are skipped by the keyboard.
+- Name the list with `aria-label` when there is no visible heading for it.
+
+<Stories includePrimary={false} />

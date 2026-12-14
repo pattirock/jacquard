@@ -1,0 +1,52 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+
+import * as DialogStories from "./Dialog.stories";
+
+<Meta of={DialogStories} />
+
+# Dialog
+
+A modal window that interrupts the current task to ask for a decision or short input.
+
+<Canvas of={DialogStories.WithTrigger} />
+
+## When to use
+
+- **Confirming destructive or irreversible actions** ("Delete project?").
+- **Short, focused tasks** that must be finished or cancelled before continuing (invite a
+  teammate, rename a file).
+
+## When not to use
+
+- Long forms or multi-step flows: use a page.
+- Non-blocking messages ("Saved"): use `Toast`.
+- Extra information the user did not ask for: modals interrupt; prefer inline content.
+
+## Accessibility
+
+- `title` is required: it names the dialog. `description` is announced after it.
+- Focus moves into the dialog when it opens, stays inside while open and returns to the
+  trigger when it closes.
+- Escape, the close button and any `DialogClose` close it. The rest of the page is hidden from
+  assistive technology while it is open.
+- Write button labels as actions ("Delete", "Send invite"), not "OK" / "Yes".
+
+## Usage
+
+```tsx
+<Dialog
+  trigger={<Button variant="secondary">Delete project</Button>}
+  title="Delete project?"
+  description="This cannot be undone."
+  footer={
+    <>
+      <DialogClose>
+        <Button variant="ghost">Cancel</Button>
+      </DialogClose>
+      <Button onClick={deleteProject}>Delete</Button>
+    </>
+  }
+/>
+```
+
+Control it with `open` and `onOpenChange` when other code needs to open or close it.

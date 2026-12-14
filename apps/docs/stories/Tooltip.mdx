@@ -1,0 +1,31 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+
+import * as TooltipStories from "./Tooltip.stories";
+
+<Meta of={TooltipStories} />
+
+# Tooltip
+
+A short label shown on hover and keyboard focus.
+
+<Canvas of={TooltipStories.Default} />
+
+## When to use
+
+- **Naming icon-only buttons** visually (they still need an `aria-label`).
+- **Short supplementary hints** that most users do not need.
+
+## When not to use
+
+- Essential information or instructions: touch users cannot hover. Put it in the UI.
+- Interactive content (links, buttons): tooltips cannot be reached with the pointer or Tab.
+- Long text: keep it to a few words.
+
+## Accessibility
+
+- The trigger must be focusable (a Button, a link): keyboard users see the tooltip on focus.
+- While open, the content describes the trigger (`aria-describedby`).
+- Escape hides it. It flips side automatically when there is no room.
+- Inverted colours (`bg-fg` / `text-surface`) keep contrast in light and dark mode.
+
+<Canvas of={TooltipStories.Sides} />

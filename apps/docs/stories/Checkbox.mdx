@@ -1,0 +1,34 @@
+import { Controls, Meta, Primary, Stories } from "@storybook/addon-docs/blocks";
+
+import * as CheckboxStories from "./Checkbox.stories";
+
+<Meta of={CheckboxStories} />
+
+# Checkbox
+
+A native checkbox with Jacquard styles. Its children are the visible label.
+
+<Primary />
+
+<Controls />
+
+## When to use
+
+- Independent yes/no choices that are **confirmed with a submit button** ("I accept the terms").
+- Selecting several items from a list.
+- **`indeterminate`** for a parent checkbox when only some of its children are selected.
+
+## When not to use
+
+- Settings that apply immediately: use `Switch`.
+- Choosing exactly one option from a list: use radio buttons or `Select`.
+
+## Accessibility
+
+- Native `<input type="checkbox">`: Space toggles it, it submits with forms and supports native
+  validation.
+- Clicking the label text toggles it, which enlarges the touch target.
+- `indeterminate` is announced as "mixed". It is visual only and does not change `checked`.
+- Inside `Field`, omit Field's `label` and use `description` or `error`.
+
+<Stories includePrimary={false} />

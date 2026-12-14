@@ -1,0 +1,42 @@
+import { Canvas, Controls, Meta, Stories } from "@storybook/addon-docs/blocks";
+
+import * as FieldStories from "./Field.stories";
+
+<Meta of={FieldStories} />
+
+# Field, Input, Textarea and Select
+
+`Field` lays out one form control with its label, description and error, and wires them for
+assistive technology. `Input`, `Textarea` and `Select` are styled native elements.
+
+<Canvas of={FieldStories.WithError} />
+
+<Controls of={FieldStories.WithError} />
+
+## When to use
+
+- **Always wrap form controls in `Field`**, unless the control has its own visible label
+  (Checkbox, Switch) or is labelled by surrounding UI (a search box with `aria-label`).
+- **`description`** for format hints and constraints users need _before_ typing.
+- **`error`** for validation messages, written as how to fix it: "Enter a valid email address",
+  not "Invalid input".
+- **`Select`** for choosing one of a short, known list of options.
+
+## When not to use
+
+- Placeholder text instead of a label: it disappears while typing and has low contrast.
+- `Select` for long lists that users need to search, or for 2–3 options that fit on screen
+  (use radio buttons). A searchable Combobox arrives with Project 3.
+- `disabled` for read-only information users must be able to copy or read: use `readOnly`.
+
+## Accessibility
+
+- `Field` connects the label (`htmlFor`/`id`), the description and the error
+  (`aria-describedby`), sets `aria-invalid` when there is an error and `required` when asked.
+  It works in Server Components.
+- The required marker (\*) is visual only; the control's `required` attribute announces it.
+- Borders use `border-strong` (≥ 3:1 against the background, WCAG 1.4.11). Errors also change the
+  border to `danger`, but the message text is what carries the meaning, not the colour.
+- `Select` is native: it uses the platform picker, including on mobile.
+
+<Stories />
