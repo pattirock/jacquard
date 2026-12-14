@@ -3,7 +3,7 @@
 // Built on Radix Toast as a temporary base (docs/adr/003-radix-temporary-base.md).
 
 import * as ToastPrimitive from "@radix-ui/react-toast";
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 import { cn } from "../../lib/cn.js";
 import { CloseIcon } from "../../lib/icons.js";
@@ -13,7 +13,12 @@ import { dismissToast, getServerToasts, getToasts, subscribeToToasts } from "./t
 export interface ToasterProps {
   /**
    * Name of the notifications region. `{hotkey}` is replaced with the keyboard
-   * shortcut that focuses it (F8).
+   * shortcut that focuses it (F8). Defaults to `"Notifications ({hotkey})"`.
+   */
+  regionLabel?: string;
+  /**
+   * @deprecated Since 0.2.0. Use `regionLabel` instead: `label` was easy to confuse
+   * with `toastLabel`. It will be removed in 0.3.0.
    */
   label?: string;
   /** Word announced before each toast's content by screen readers. */
@@ -27,11 +32,17 @@ export interface ToasterProps {
  * client-side event handler. F8 moves focus to the notifications region.
  */
 export function Toaster({
-  label = "Notifications ({hotkey})",
+  regionLabel,
+  label,
   toastLabel = "Notification",
   dismissLabel = "Dismiss",
 }: ToasterProps) {
   const toasts = useSyncExternalStore(subscribeToToasts, getToasts, getServerToasts);
+  const usesDeprecatedLabel = label !== undefined;
+
+  useEffect(() => {
+    if (usesDeprecatedLabel) warnDeprecatedLabel();
+  }, [usesDeprecatedLabel]);
 
   return (
     // Radix: Provider's label names each toast; Viewport's label names the region.
@@ -70,9 +81,20 @@ export function Toaster({
         </ToastPrimitive.Root>
       ))}
       <ToastPrimitive.Viewport
-        label={label}
+        label={regionLabel ?? label ?? "Notifications ({hotkey})"}
         className="fixed right-0 bottom-0 z-50 flex w-full max-w-sm flex-col gap-2 p-4 outline-none"
       />
     </ToastPrimitive.Provider>
+  );
+}
+
+let warnedDeprecatedLabel = false;
+
+function warnDeprecatedLabel() {
+  if (warnedDeprecatedLabel) return;
+  warnedDeprecatedLabel = true;
+  console.warn(
+    "Toaster: the `label` prop is deprecated and will be removed in @pmateos/ui 0.3.0. " +
+      "Use `regionLabel` instead.",
   );
 }

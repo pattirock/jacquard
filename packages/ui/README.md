@@ -173,6 +173,12 @@ toast({ title: "Upload failed", description: "Try again later.", variant: "dange
 `danger` toasts are announced immediately; default ones wait for the user to be idle. F8 moves
 focus to the notifications region.
 
+`Toaster` takes `regionLabel`, `toastLabel` and `dismissLabel` to translate its accessible names:
+
+```tsx
+<Toaster regionLabel="Avisos ({hotkey})" toastLabel="Aviso" dismissLabel="Cerrar" />
+```
+
 ### DataTable
 
 Imported from its own entry point, so apps without tables never bundle TanStack Table:
@@ -211,6 +217,17 @@ Colours and radii come from `@pmateos/tokens`. Switch modes by setting `data-mod
 ```html
 <section data-mode="dark">…</section>
 ```
+
+## Deprecations
+
+Deprecated APIs keep working until the version shown, are marked `@deprecated` in the types (your
+editor strikes them through) and log a one-time console warning.
+
+| Deprecated          | Since | Removed in | Use instead                |
+| ------------------- | ----- | ---------- | -------------------------- |
+| `Toaster`'s `label` | 0.2.0 | 0.3.0      | `regionLabel` (same value) |
+
+See the [changelog](CHANGELOG.md) for every release.
 
 ## Development
 

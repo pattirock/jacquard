@@ -52,12 +52,12 @@ apps/docs · apps/playground
 - `/docs/adr/` at the root: cross-cutting decisions, numbered `0001`, `0002`…
 - `packages/<package>/docs/adr/`: decisions that only affect one package, numbered independently.
 
-| Folder                         | ADRs                                                                                                                                            | Project       |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| `/docs/adr`                    | 0001 · Single monorepo with pnpm and Turborepo (this document)                                                                                  | Cross-cutting |
-| `packages/ui/docs/adr`         | 001 · Shipping CSS with Tailwind v4 · 002 · React Server Components compatibility · 003 · Radix as a temporary base until `@pmateos/primitives` | Project 1     |
-| `packages/tokens/docs/adr`     | 001 · DTCG JSON as the source of truth · 002 · Theming with Tailwind v4 · 003 · Figma sync                                                      | Project 2     |
-| `packages/primitives/docs/adr` | To be defined                                                                                                                                   | Project 3     |
+| Folder                         | ADRs                                                                                                                                  | Project       |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| `/docs/adr`                    | 0001 · Single monorepo with pnpm and Turborepo (this document) · 0002 · Releases through npm staged publishing                        | Cross-cutting |
+| `packages/ui/docs/adr`         | 001 · Shipping CSS with Tailwind v4 · 002 · React Server Components compatibility · 003 · Radix as a temporary base · 004 · DataTable | Project 1     |
+| `packages/tokens/docs/adr`     | 001 · DTCG JSON as the source of truth · 002 · Theming with Tailwind v4 · 003 · Figma sync                                            | Project 2     |
+| `packages/primitives/docs/adr` | To be defined                                                                                                                         | Project 3     |
 
 ## Alternatives considered
 
@@ -71,7 +71,7 @@ apps/docs · apps/playground
 ### Positive
 
 - A single PR can change a token, the primitive and the component, and CI validates them together.
-- Integration between projects is immediate (`workspace:*`) instead of depending on npm releases.
+- Integration between projects is immediate (`workspace:` protocol) instead of depending on npm releases.
 - One set of tools and shared configurations.
 - It mirrors the real workflow of a UI platform team: dependency graph, independent versioning per
   package and Storybook covering every layer.

@@ -39,3 +39,27 @@ event handler:
 toast({ title: "Changes saved" });
 toast({ title: "Upload failed", description: "Try again later.", variant: "danger" });
 ```
+
+## Props
+
+`<Toaster />` props, all optional:
+
+| Prop           | Default                      | Description                                                             |
+| -------------- | ---------------------------- | ----------------------------------------------------------------------- |
+| `regionLabel`  | `"Notifications ({hotkey})"` | Name of the notifications region. `{hotkey}` becomes the shortcut (F8). |
+| `toastLabel`   | `"Notification"`             | Word screen readers announce before each toast.                         |
+| `dismissLabel` | `"Dismiss"`                  | Accessible label of each close button.                                  |
+| ~~`label`~~    | —                            | **Deprecated in 0.2.0**, removed in 0.3.0. Use `regionLabel`.           |
+
+## Migrating from `label`
+
+`label` was easy to confuse with `toastLabel`, which names each toast rather than the region.
+Rename it; the value stays the same:
+
+```diff
+- <Toaster label="Avisos ({hotkey})" />
++ <Toaster regionLabel="Avisos ({hotkey})" />
+```
+
+Until 0.3.0, `label` keeps working and logs a one-time warning in the console. If both are set,
+`regionLabel` wins.
