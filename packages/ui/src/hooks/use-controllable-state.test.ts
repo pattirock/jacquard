@@ -73,11 +73,14 @@ describe("useControllableState", () => {
 
   it("warns when switching from uncontrolled to controlled", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    const { rerender } = renderHook(
-      ({ value }: { value: boolean | undefined }) =>
-        useControllableState({ value, defaultValue: false, name: "Switch" }),
-      { initialProps: { value: undefined } },
-    );
+    // Explicit props type: inferred from `{ value: undefined }` alone it would be
+    // `undefined`, and the later rerender with `true` would not typecheck.
+    const { rerender } = renderHook<
+      ReturnType<typeof useControllableState<boolean>>,
+      { value: boolean | undefined }
+    >(({ value }) => useControllableState({ value, defaultValue: false, name: "Switch" }), {
+      initialProps: { value: undefined },
+    });
 
     rerender({ value: true });
     expect(warn).toHaveBeenCalledWith(
