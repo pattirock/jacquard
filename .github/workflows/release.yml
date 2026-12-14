@@ -1,0 +1,88 @@
+name: Release
+
+# On every push to main:
+# 1. If there are pending changesets, open or update the "Version Packages" pull request.
+# 2. Once that pull request is merged (no changesets left), stage the new versions on npm.
+#    Staged versions are not public until a maintainer approves them with 2FA.
+
+on:
+  push:
+    branches: [main]
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+permissions: {}
+
+jobs:
+  version:
+    name: Version Packages pull request
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      has-changesets: ${{ steps.changesets.outputs.has-changesets }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Create or update the Version Packages pull request
+        id: changesets
+        uses: changesets/action@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          version-script: pnpm version-packages
+          commit-message: "chore: version packages"
+          pr-title: "chore: version packages"
+        env:
+          # Used by @changesets/changelog-github to link PRs and authors.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  stage:
+    name: Stage on npm
+    needs: version
+    if: needs.version.outputs.has-changesets == 'false'
+    runs-on: ubuntu-latest
+    # The npm trusted publisher is bound to this workflow file and environment.
+    environment: npm
+    permissions:
+      contents: write # push release tags
+      id-token: write # npm trusted publishing (OIDC)
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          # No dependency cache in release builds.
+          package-manager-cache: false
+
+      # Staged publishing needs npm >= 11.15 (Node 22 ships npm 10).
+      - run: npm install --global npm@11
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build and verify
+        run: pnpm turbo run build test check:dist --filter="./packages/*"
+
+      - name: Configure git for release tags
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Stage new versions on npm
+        run: pnpm release
