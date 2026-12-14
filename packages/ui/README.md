@@ -4,7 +4,8 @@ Accessible React 19 components for [Jacquard](../../README.md), styled with Tail
 compatible with React Server Components.
 
 > [!NOTE]
-> Not published to npm yet. Available so far: Button, Input, Textarea, Label, Field, Checkbox and Switch.
+> Not published to npm yet. Available so far: Button, Input, Textarea, Select, Label, Field, Checkbox,
+> Switch, Dialog, Tooltip, Tabs and Toast.
 
 ## Requirements
 
@@ -100,6 +101,83 @@ Their children are the visible label; inside `Field`, omit Field's `label` and u
 `description`/`error` only. `className` styles the outer label; every other prop, including `ref`,
 goes to the control.
 
+### Select
+
+A styled native `<select>`: accessible on every platform, works in forms and in Server Components.
+
+```tsx
+<Field label="Country">
+  <Select name="country" placeholder="Choose a country">
+    <option value="es">Spain</option>
+    <option value="pt">Portugal</option>
+  </Select>
+</Field>
+```
+
+### Dialog
+
+```tsx
+<Dialog
+  trigger={<Button variant="secondary">Delete project</Button>}
+  title="Delete project?"
+  description="This cannot be undone."
+  footer={
+    <>
+      <DialogClose>
+        <Button variant="ghost">Cancel</Button>
+      </DialogClose>
+      <Button onClick={deleteProject}>Delete</Button>
+    </>
+  }
+/>
+```
+
+Focus is trapped while open, Escape closes it and focus returns to the trigger. `title` is
+required: it names the dialog for screen readers. Use `open` + `onOpenChange` to control it.
+
+### Tooltip
+
+```tsx
+<Tooltip content="Copy to clipboard">
+  <Button variant="ghost" aria-label="Copy">
+    …
+  </Button>
+</Tooltip>
+```
+
+Shows on hover and keyboard focus. Keep it short and never put essential information only there.
+
+### Tabs
+
+```tsx
+<Tabs defaultValue="tokens">
+  <TabsList aria-label="Documentation">
+    <TabsTrigger value="tokens">Tokens</TabsTrigger>
+    <TabsTrigger value="components">Components</TabsTrigger>
+  </TabsList>
+  <TabsContent value="tokens">…</TabsContent>
+  <TabsContent value="components">…</TabsContent>
+</Tabs>
+```
+
+Arrow keys move between tabs (Up/Down with `orientation="vertical"`), Home/End jump to the ends.
+
+### Toast
+
+Mount `<Toaster />` once (for example in the root layout), then call `toast()` from any client-side
+event handler:
+
+```tsx
+toast({ title: "Changes saved" });
+toast({ title: "Upload failed", description: "Try again later.", variant: "danger" });
+```
+
+`danger` toasts are announced immediately; default ones wait for the user to be idle. F8 moves
+focus to the notifications region.
+
+> Overlays (Dialog, Tooltip, Toast) render in a portal at the end of `<body>`, so they follow
+> `data-mode` on `<html>`.
+
 ## Theming
 
 Colours and radii come from `@pmateos/tokens`. Switch modes by setting `data-mode` on any ancestor:
@@ -120,3 +198,4 @@ pnpm --filter @pmateos/ui check:dist   # "use client" check, publint, are-the-ty
 
 - [ADR-001 · Shipping CSS with Tailwind CSS v4](docs/adr/001-css-distribution.md)
 - [ADR-002 · React Server Components compatibility](docs/adr/002-react-server-components.md)
+- [ADR-003 · Radix as a temporary base until @pmateos/primitives](docs/adr/003-radix-temporary-base.md)

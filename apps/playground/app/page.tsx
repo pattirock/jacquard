@@ -1,8 +1,23 @@
 // A Server Component: no "use client" here. If @pmateos/ui ever shipped a broken
 // client boundary or a hook in a shared component, `next build` would fail.
-import { Button, Checkbox, Field, Input, Switch, Textarea } from "@pmateos/ui";
+import {
+  Button,
+  Checkbox,
+  Dialog,
+  DialogClose,
+  Field,
+  Input,
+  Select,
+  Switch,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  Textarea,
+  Tooltip,
+} from "@pmateos/ui";
 
-import { Counter } from "./counter";
+import { Counter, ToastDemo } from "./counter";
 
 const variants = ["primary", "secondary", "ghost"] as const;
 const sizes = ["sm", "md", "lg"] as const;
@@ -63,6 +78,13 @@ export default function Home() {
           >
             <Input name="email" type="email" defaultValue="not-an-email" />
           </Field>
+          <Field label="Country" description="Native select: accessible on every platform.">
+            <Select name="country" placeholder="Choose a country">
+              <option value="es">Spain</option>
+              <option value="pt">Portugal</option>
+              <option value="fr">France</option>
+            </Select>
+          </Field>
           <Field label="Message">
             <Textarea name="message" placeholder="How can we help?" />
           </Field>
@@ -82,6 +104,44 @@ export default function Home() {
             <Button type="submit">Send</Button>
           </div>
         </form>
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <h2 className="text-xl font-semibold">Overlays and navigation</h2>
+        <p className="text-fg-muted">
+          Client components built on Radix (temporarily), composed from this Server Component.
+        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <Dialog
+            trigger={<Button variant="secondary">Open dialog</Button>}
+            title="Delete project?"
+            description="This removes the project and all its files. It cannot be undone."
+            footer={
+              <>
+                <DialogClose>
+                  <Button variant="ghost">Cancel</Button>
+                </DialogClose>
+                <DialogClose>
+                  <Button>Delete</Button>
+                </DialogClose>
+              </>
+            }
+          />
+          <Tooltip content="Copies the install command">
+            <Button variant="ghost">Hover or focus me</Button>
+          </Tooltip>
+          <ToastDemo />
+        </div>
+        <Tabs defaultValue="tokens">
+          <TabsList aria-label="Jacquard layers">
+            <TabsTrigger value="tokens">Tokens</TabsTrigger>
+            <TabsTrigger value="primitives">Primitives</TabsTrigger>
+            <TabsTrigger value="ui">Components</TabsTrigger>
+          </TabsList>
+          <TabsContent value="tokens">Design tokens become --ds-* CSS variables.</TabsContent>
+          <TabsContent value="primitives">Headless, accessible behaviour (Project 3).</TabsContent>
+          <TabsContent value="ui">Styled React 19 components.</TabsContent>
+        </Tabs>
       </section>
 
       <section className="flex flex-col gap-4">

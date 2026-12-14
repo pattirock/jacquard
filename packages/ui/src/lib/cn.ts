@@ -21,6 +21,7 @@ const twMerge = extendTailwindMerge({
         "border-strong",
         "danger",
         "focus",
+        "scrim",
       ],
       radius: ["control"],
     },

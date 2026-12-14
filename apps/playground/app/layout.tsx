@@ -1,3 +1,4 @@
+import { Toaster } from "@pmateos/ui";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
@@ -11,7 +12,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-mode="light">
-      <body className="bg-surface text-fg antialiased">{children}</body>
+      <body className="bg-surface text-fg antialiased">
+        {children}
+        <Toaster />
+      </body>
     </html>
   );
 }

@@ -30,7 +30,11 @@ catalog:
   tailwind-merge: ^3.3.1
 
   # Temporary primitives (to be replaced by @pmateos/primitives, see packages/ui ADR-003)
+  "@radix-ui/react-dialog": ^1.1.14
   "@radix-ui/react-slot": ^1.2.3
+  "@radix-ui/react-tabs": ^1.1.12
+  "@radix-ui/react-toast": ^1.2.14
+  "@radix-ui/react-tooltip": ^1.2.7
 
   # Testing
   vitest: ^3.2.4
