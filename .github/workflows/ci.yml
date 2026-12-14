@@ -40,11 +40,14 @@ jobs:
       - name: Check formatting
         run: pnpm format:check
 
-      - name: Lint, typecheck, test and build (affected packages)
+      # build includes apps/playground: a real Next.js app consuming the compiled
+      # packages, so packaging regressions fail here. check:dist validates the
+      # published shape (directives, exports, types) with publint and attw.
+      - name: Lint, typecheck, test, build and check dist (affected packages)
         if: github.event_name == 'pull_request'
         # Only packages changed in this PR and the packages that depend on them.
-        run: pnpm turbo run lint typecheck test build --affected
+        run: pnpm turbo run lint typecheck test build check:dist --affected
 
-      - name: Lint, typecheck, test and build (all packages)
+      - name: Lint, typecheck, test, build and check dist (all packages)
         if: github.event_name == 'push'
-        run: pnpm turbo run lint typecheck test build
+        run: pnpm turbo run lint typecheck test build check:dist

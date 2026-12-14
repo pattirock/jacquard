@@ -2,5 +2,26 @@
   "name": "playground",
   "version": "0.0.0",
   "private": true,
-  "description": "Real Next.js 16 (App Router) consumer of @pmateos/ui (set up in Phase 1)."
+  "description": "Real Next.js 16 (App Router) consumer of the compiled @pmateos/ui package.",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@pmateos/tokens": "workspace:*",
+    "@pmateos/ui": "workspace:*",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:"
+  }
 }

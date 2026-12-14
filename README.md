@@ -7,7 +7,8 @@ components, built with Tailwind CSS v4 and React Server Components support.**
 > swap them and the same components weave a different brand.
 
 > [!NOTE]
-> Work in progress. Phase 0 (monorepo foundations) is in place; components start in Phase 1.
+> Work in progress. Phase 1 ships the build pipeline and the first component (`Button`),
+> consumed by a real Next.js 16 app from Server and Client Components.
 > No package has been published to npm yet.
 
 ## Architecture
@@ -35,7 +36,7 @@ The reasoning behind this structure is recorded in
 | ------------------------------------ | ------------------------------------------------------------------------------- | ---------------------------------- |
 | [`@pmateos/tokens`](packages/tokens) | Design tokens exposed as `--ds-*` CSS variables and Tailwind `@theme` utilities | Minimal hand-written set (Phase 0) |
 | `@pmateos/primitives`                | Headless primitives: Combobox, Dialog, Tabs, Menu                               | Planned (Project 3)                |
-| [`@pmateos/ui`](packages/ui)         | Accessible, typed React 19 components                                           | Planned (Phase 1)                  |
+| [`@pmateos/ui`](packages/ui)         | Accessible, typed React 19 components                                           | `Button` (Phase 1)                 |
 
 Internal tooling (never published): [`@repo/tsconfig`](packages/tsconfig) and
 [`@repo/eslint-config`](packages/eslint-config).
