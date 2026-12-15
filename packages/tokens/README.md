@@ -41,6 +41,32 @@ pipeline (Project 2 of the roadmap), generated from Figma variables with Style D
 Breaking either is a major version change. A contract test in this package checks that every
 mode defines every variable the Tailwind theme uses.
 
+## Source of truth
+
+The tokens are defined in [`tokens/`](tokens) as JSON in the
+[W3C Design Tokens (DTCG) 2025.10](https://www.designtokens.org/TR/2025.10/format/) format, in three
+layers:
+
+```text
+tokens/
+├── primitives/          color.palette.*, radius.scale.*   literal values, never used by components
+├── semantic/jacquard/   base, light, dark                 aliases of primitives, per brand and mode
+└── component/           (empty)                           aliases of semantic tokens, when needed
+```
+
+- [Conventions](docs/conventions.md): layers, naming and how a token becomes a `--ds-*` variable.
+- [tokens-001 · DTCG JSON in the repository is the source of truth](docs/adr/001-dtcg-source-of-truth.md)
+
+`src/theme.css` is still written by hand; a test checks that it matches the DTCG model exactly.
+Style Dictionary will generate it in the next phase.
+
+## Development
+
+```bash
+pnpm --filter @pmateos/tokens test        # model rules + theme.css contract (Vitest)
+pnpm --filter @pmateos/tokens typecheck
+```
+
 ## License
 
 MIT © Patricia Mateos
