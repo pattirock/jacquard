@@ -24,7 +24,8 @@
     "./theme.css": "./src/theme.css"
   },
   "files": [
-    "src"
+    "src",
+    "CHANGELOG.md"
   ],
   "sideEffects": [
     "*.css"
