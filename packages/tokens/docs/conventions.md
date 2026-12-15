@@ -76,15 +76,38 @@ every rule marked ✅.
 
 ## From token to CSS
 
-A semantic token's path becomes its runtime CSS variable: dots become hyphens and `--ds-` is
-prepended. The `@theme inline` block in `theme.css` maps Tailwind utilities onto those variables.
+`pnpm --filter @pmateos/tokens build` runs Style Dictionary and writes `src/theme.css`
+([tokens-002](adr/002-theming-with-tailwind.md)):
 
-| Token                 | CSS variable (public contract) | Tailwind utility                       |
-| --------------------- | ------------------------------ | -------------------------------------- |
-| `color.bg.surface`    | `--ds-color-bg-surface`        | `bg-surface` (`--color-surface`)       |
-| `color.border.strong` | `--ds-color-border-strong`     | `border-border-strong`                 |
-| `radius.control`      | `--ds-radius-control`          | `rounded-control` (`--radius-control`) |
+- ✅ Only semantic tokens are emitted, with their values resolved for each brand and mode.
+  Primitives are never emitted.
+- A semantic token's path becomes its runtime CSS variable: dots become hyphens and `--ds-` is
+  prepended.
+- ✅ Every semantic token has exactly one Tailwind key in `build/tailwind.mjs`; the `@theme inline`
+  block maps that key onto the runtime variable.
+- ✅ Each variable keeps its `$description` as a CSS comment.
 
-✅ `test/contract.test.ts` checks that resolving the semantic tokens of each mode produces exactly the
-`--ds-*` variables and values of `src/theme.css`. Renaming a semantic token renames a public CSS
-variable, so it needs a major changeset.
+| Token                 | CSS variable (public contract) | Tailwind key → utility                           |
+| --------------------- | ------------------------------ | ------------------------------------------------ |
+| `color.bg.surface`    | `--ds-color-bg-surface`        | `--color-surface` → `bg-surface`                 |
+| `color.border.strong` | `--ds-color-border-strong`     | `--color-border-strong` → `border-border-strong` |
+| `radius.control`      | `--ds-radius-control`          | `--radius-control` → `rounded-control`           |
+
+✅ `src/theme.css` is committed and must match the build (`test/build.test.ts`). Renaming a
+semantic token or a Tailwind key renames public API, so it needs a major changeset.
+
+### Composite tokens
+
+None exist yet. When they arrive ([tokens-002](adr/002-theming-with-tailwind.md)):
+
+- **Typography** is expanded into one variable per property, matching Tailwind's namespaces
+  (`--text-*`, `--leading-*`, `--font-weight-*`, `--tracking-*`, `--font-*`).
+- **Shadows** are emitted as one shorthand `box-shadow` value for `--shadow-*`.
+
+## Adding a semantic token
+
+1. Add it to every mode file of every brand under `tokens/semantic/`, aliasing a primitive, with a
+   `$description`.
+2. Give it a Tailwind key in `build/tailwind.mjs`.
+3. Run `pnpm --filter @pmateos/tokens build` and commit `src/theme.css`.
+4. Add a `minor` changeset for `@pmateos/tokens` (a new variable extends the contract).

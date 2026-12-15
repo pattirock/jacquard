@@ -1,14 +1,13 @@
 /*
  * @pmateos/tokens · theme.css
  *
+ * Do not edit: generated from tokens/ by Style Dictionary
+ * (pnpm --filter @pmateos/tokens build).
+ *
  * PUBLIC CONTRACT (do not break without a major changeset):
  *   - This file's path: "@pmateos/tokens/theme.css"
  *   - The runtime variable names: --ds-*
- *
- * Phase 0 (Project 1): a minimal, hand-written set.
- * Project 2 will generate this same file from DTCG tokens with Style Dictionary,
- * adding brands, high-contrast mode and prefers-* media queries, without
- * changing the contract above. Consumers (@pmateos/ui) must not need changes.
+ *   - The Tailwind theme keys in the @theme block
  *
  * Usage: import it from the consumer's Tailwind entry CSS, after Tailwind:
  *   @import "tailwindcss";
@@ -35,35 +34,35 @@
   --radius-control: var(--ds-radius-control);
 }
 
-/* Light mode (default) */
+/* jacquard · light */
 :root,
 [data-mode="light"] {
-  --ds-color-bg-surface: #ffffff;
-  --ds-color-bg-muted: #f4f4f5;
-  --ds-color-text-primary: #18181b;
-  --ds-color-text-secondary: #52525b;
-  --ds-color-action-primary: #4338ca;
-  --ds-color-action-primary-text: #ffffff;
-  --ds-color-border-default: #d4d4d8; /* decorative only: 1.5:1 */
-  --ds-color-border-strong: #71717a; /* form controls: 4.8:1 (WCAG 1.4.11) */
-  --ds-color-feedback-danger: #b91c1c; /* 6.5:1 */
-  --ds-color-bg-scrim: rgb(9 9 11 / 0.6); /* backdrop behind modals */
-  --ds-color-focus-ring: #4338ca;
-  --ds-radius-control: 0.375rem;
+  --ds-color-bg-surface: #ffffff; /* Default page and component background. */
+  --ds-color-bg-muted: #f4f4f5; /* Subtle background: secondary buttons, hover states, table headers. */
+  --ds-color-bg-scrim: rgb(9 9 11 / 0.6); /* Backdrop behind modal dialogs. */
+  --ds-color-text-primary: #18181b; /* Body text and headings. */
+  --ds-color-text-secondary: #52525b; /* Descriptions, hints and other supporting text. */
+  --ds-color-action-primary: #4338ca; /* Background of primary actions. */
+  --ds-color-action-primary-text: #ffffff; /* Text and icons on color.action.primary. */
+  --ds-color-border-default: #d4d4d8; /* Decorative borders and dividers only: below 3:1, never the only boundary of a control. */
+  --ds-color-border-strong: #71717a; /* Borders that identify form controls: at least 3:1 against the surface (WCAG 1.4.11). */
+  --ds-color-feedback-danger: #b91c1c; /* Errors and destructive states: text, borders and icons. */
+  --ds-color-focus-ring: #4338ca; /* Keyboard focus outline. */
+  --ds-radius-control: 0.375rem; /* Buttons, inputs, selects and other interactive controls. */
 }
 
-/* Dark mode */
+/* jacquard · dark */
 [data-mode="dark"] {
-  --ds-color-bg-surface: #18181b;
-  --ds-color-bg-muted: #27272a;
-  --ds-color-text-primary: #fafafa;
-  --ds-color-text-secondary: #a1a1aa;
-  --ds-color-action-primary: #a5b4fc;
-  --ds-color-action-primary-text: #1e1b4b;
-  --ds-color-border-default: #3f3f46; /* decorative only: 1.7:1 */
-  --ds-color-border-strong: #71717a; /* form controls: 3.7:1 (WCAG 1.4.11) */
-  --ds-color-feedback-danger: #f87171; /* 6.4:1 */
-  --ds-color-bg-scrim: rgb(0 0 0 / 0.7); /* backdrop behind modals */
-  --ds-color-focus-ring: #a5b4fc;
-  --ds-radius-control: 0.375rem;
+  --ds-color-bg-surface: #18181b; /* Default page and component background. */
+  --ds-color-bg-muted: #27272a; /* Subtle background: secondary buttons, hover states, table headers. */
+  --ds-color-bg-scrim: rgb(0 0 0 / 0.7); /* Backdrop behind modal dialogs. */
+  --ds-color-text-primary: #fafafa; /* Body text and headings. */
+  --ds-color-text-secondary: #a1a1aa; /* Descriptions, hints and other supporting text. */
+  --ds-color-action-primary: #a5b4fc; /* Background of primary actions. */
+  --ds-color-action-primary-text: #1e1b4b; /* Text and icons on color.action.primary. */
+  --ds-color-border-default: #3f3f46; /* Decorative borders and dividers only: below 3:1, never the only boundary of a control. */
+  --ds-color-border-strong: #71717a; /* Borders that identify form controls: at least 3:1 against the surface (WCAG 1.4.11). */
+  --ds-color-feedback-danger: #f87171; /* Errors and destructive states: text, borders and icons. */
+  --ds-color-focus-ring: #a5b4fc; /* Keyboard focus outline. */
+  --ds-radius-control: 0.375rem; /* Buttons, inputs, selects and other interactive controls. */
 }
