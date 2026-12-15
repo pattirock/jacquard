@@ -1,0 +1,62 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "surface": {
+        "$value": "{color.palette.white}",
+        "$description": "Default page and component background."
+      },
+      "muted": {
+        "$value": "{color.palette.zinc.100}",
+        "$description": "Subtle background: secondary buttons, hover states, table headers."
+      },
+      "scrim": {
+        "$value": "{color.palette.overlay.zinc-950-60}",
+        "$description": "Backdrop behind modal dialogs."
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{color.palette.zinc.900}",
+        "$description": "Body text and headings."
+      },
+      "secondary": {
+        "$value": "{color.palette.zinc.600}",
+        "$description": "Descriptions, hints and other supporting text."
+      }
+    },
+    "action": {
+      "primary": {
+        "$value": "{color.palette.indigo.700}",
+        "$description": "Background of primary actions."
+      },
+      "primary-text": {
+        "$value": "{color.palette.white}",
+        "$description": "Text and icons on color.action.primary."
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{color.palette.zinc.300}",
+        "$description": "Decorative borders and dividers only: below 3:1, never the only boundary of a control."
+      },
+      "strong": {
+        "$value": "{color.palette.zinc.500}",
+        "$description": "Borders that identify form controls: at least 3:1 against the surface (WCAG 1.4.11)."
+      }
+    },
+    "feedback": {
+      "danger": {
+        "$value": "{color.palette.red.700}",
+        "$description": "Errors and destructive states: text, borders and icons."
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{color.palette.indigo.700}",
+        "$description": "Keyboard focus outline."
+      }
+    }
+  }
+}

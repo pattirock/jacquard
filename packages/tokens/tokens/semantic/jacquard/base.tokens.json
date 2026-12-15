@@ -1,0 +1,10 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$value": "{radius.scale.md}",
+      "$description": "Buttons, inputs, selects and other interactive controls."
+    }
+  }
+}
