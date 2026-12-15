@@ -1,6 +1,6 @@
 {
   "name": "@pmateos/ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Accessible React 19 components for Jacquard, styled with Tailwind CSS v4 and compatible with React Server Components.",
   "license": "MIT",
   "author": "Patricia Mateos",
