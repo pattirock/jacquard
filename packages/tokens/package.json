@@ -1,6 +1,6 @@
 {
   "name": "@pmateos/tokens",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Design tokens for Jacquard, exposed as CSS variables for Tailwind CSS v4.",
   "license": "MIT",
   "author": "Patricia Mateos",
