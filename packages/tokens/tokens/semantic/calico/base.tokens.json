@@ -1,0 +1,23 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$value": "{radius.scale.xl}",
+      "$description": "Buttons, inputs, selects and other interactive controls."
+    },
+    "indicator": {
+      "$value": "{radius.scale.sm}",
+      "$description": "Checkboxes and other small selection indicators. Keep it small: a large radius turns a checkbox into a circle that reads as a radio button."
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "family": {
+      "body": {
+        "$value": "{font.stack.rounded}",
+        "$description": "Text of the whole interface."
+      }
+    }
+  }
+}

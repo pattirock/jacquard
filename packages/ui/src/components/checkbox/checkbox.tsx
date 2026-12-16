@@ -76,7 +76,7 @@ export function Checkbox({
           type="checkbox"
           disabled={disabled}
           className={cn(
-            "peer size-4 shrink-0 cursor-[inherit] appearance-none rounded-control",
+            "peer size-4 shrink-0 cursor-[inherit] appearance-none rounded-indicator",
             "border border-border-strong bg-surface",
             "checked:border-primary checked:bg-primary",
             "indeterminate:border-primary indeterminate:bg-primary",

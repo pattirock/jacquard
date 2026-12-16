@@ -21,4 +21,6 @@ export const tailwindTheme = Object.freeze({
   "color-scrim": "color.bg.scrim",
   "color-focus": "color.focus.ring",
   "radius-control": "radius.control",
+  "radius-indicator": "radius.indicator",
+  "font-sans": "font.family.body",
 });

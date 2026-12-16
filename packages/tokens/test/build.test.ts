@@ -3,7 +3,18 @@
 import { describe, expect, test } from "vitest";
 
 import { tailwindTheme } from "../build/tailwind.mjs";
-import { buildTheme, cssColor, formatTheme, semanticTokens, themes } from "../build/theme.mjs";
+import {
+  brands,
+  buildTheme,
+  cssColor,
+  cssFontFamily,
+  explicitSelectors,
+  formatTheme,
+  implicitModeSelectors,
+  modes,
+  semanticTokens,
+  themes,
+} from "../build/theme.mjs";
 
 const css = await buildTheme();
 
@@ -23,7 +34,7 @@ describe("theme.css", () => {
   });
 
   test("has one rule per brand and mode, in order", () => {
-    const headings = [...css.matchAll(/^\/\* (\w+) · (\w+) \*\/$/gm)].map(([, brand, mode]) => ({
+    const headings = [...css.matchAll(/^\/\* (\w+) · ([\w-]+) \*\/$/gm)].map(([, brand, mode]) => ({
       brand,
       mode,
     }));
@@ -52,6 +63,54 @@ describe.each(themes)("$brand · $mode", (theme) => {
   });
 });
 
+describe("selectors", () => {
+  test("the default brand and mode also apply to :root and to elements missing an attribute", () => {
+    expect(explicitSelectors({ brand: "jacquard", mode: "light" })).toEqual([
+      ":root",
+      '[data-brand="jacquard"][data-mode="light"]',
+      '[data-mode="light"]:not([data-brand])',
+      '[data-brand="jacquard"]:not([data-mode])',
+    ]);
+  });
+
+  test("another brand in another mode needs both attributes", () => {
+    expect(explicitSelectors({ brand: "calico", mode: "dark" })).toEqual([
+      '[data-brand="calico"][data-mode="dark"]',
+    ]);
+  });
+
+  test("a mode of the default brand works without data-brand", () => {
+    expect(explicitSelectors({ brand: "jacquard", mode: "high-contrast" })).toContain(
+      '[data-mode="high-contrast"]:not([data-brand])',
+    );
+  });
+
+  test("user preferences only apply where data-mode is not set", () => {
+    expect(implicitModeSelectors("jacquard")).toEqual([
+      ":root:not([data-brand]):not([data-mode])",
+      '[data-brand="jacquard"]:not([data-mode])',
+    ]);
+    expect(implicitModeSelectors("calico")).toEqual(['[data-brand="calico"]:not([data-mode])']);
+  });
+
+  test("jacquard and light are the defaults", () => {
+    expect(brands[0]).toBe("jacquard");
+    expect(modes[0]).toBe("light");
+  });
+});
+
+describe("cssFontFamily", () => {
+  test("quotes names with spaces and leaves generic families alone", () => {
+    expect(cssFontFamily(["Nunito Variable", "ui-rounded", "sans-serif"])).toBe(
+      '"Nunito Variable", ui-rounded, sans-serif',
+    );
+  });
+
+  test("accepts a single name", () => {
+    expect(cssFontFamily("Georgia")).toBe("Georgia");
+  });
+});
+
 describe("cssColor", () => {
   test("opaque colours use their hex", () => {
     expect(cssColor({ colorSpace: "srgb", components: [1, 1, 1], hex: "#FFFFFF" })).toBe("#ffffff");
@@ -74,8 +133,8 @@ describe("cssColor", () => {
 
 describe("formatTheme", () => {
   test("fails when a Tailwind key points to a token that does not exist", () => {
-    expect(() =>
-      formatTheme([{ selector: ":root", brand: "jacquard", mode: "light", tokens: [] }]),
-    ).toThrow(/unknown token/);
+    expect(() => formatTheme([{ brand: "jacquard", mode: "light", tokens: [] }])).toThrow(
+      /unknown token/,
+    );
   });
 });

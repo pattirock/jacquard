@@ -16,7 +16,7 @@
 
 /*
  * Tailwind utilities point to runtime variables. "inline" makes Tailwind emit
- * var(--ds-*) directly, so changing data-mode on an ancestor re-themes everything.
+ * var(--ds-*) directly, so changing data-brand or data-mode re-themes everything below.
  * @theme must stay at the top level: it cannot be nested inside selectors.
  */
 @theme inline {
@@ -32,11 +32,20 @@
   --color-scrim: var(--ds-color-bg-scrim);
   --color-focus: var(--ds-color-focus-ring);
   --radius-control: var(--ds-radius-control);
+  --radius-indicator: var(--ds-radius-indicator);
+  --font-sans: var(--ds-font-family-body);
 }
+
+/*
+ * One rule per brand and mode. Set data-brand and data-mode on the same element
+ * (usually <html>); a missing attribute means the default (jacquard, light).
+ */
 
 /* jacquard · light */
 :root,
-[data-mode="light"] {
+[data-brand="jacquard"][data-mode="light"],
+[data-mode="light"]:not([data-brand]),
+[data-brand="jacquard"]:not([data-mode]) {
   --ds-color-bg-surface: #ffffff; /* Default page and component background. */
   --ds-color-bg-muted: #f4f4f5; /* Subtle background: secondary buttons, hover states, table headers. */
   --ds-color-bg-scrim: rgb(9 9 11 / 0.6); /* Backdrop behind modal dialogs. */
@@ -48,11 +57,16 @@
   --ds-color-border-strong: #71717a; /* Borders that identify form controls: at least 3:1 against the surface (WCAG 1.4.11). */
   --ds-color-feedback-danger: #b91c1c; /* Errors and destructive states: text, borders and icons. */
   --ds-color-focus-ring: #4338ca; /* Keyboard focus outline. */
+  --ds-font-family-body:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial,
+    sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* Text of the whole interface. */
   --ds-radius-control: 0.375rem; /* Buttons, inputs, selects and other interactive controls. */
+  --ds-radius-indicator: 0.375rem; /* Checkboxes and other small selection indicators. Keep it small: a large radius turns a checkbox into a circle that reads as a radio button. */
 }
 
 /* jacquard · dark */
-[data-mode="dark"] {
+[data-brand="jacquard"][data-mode="dark"],
+[data-mode="dark"]:not([data-brand]) {
   --ds-color-bg-surface: #18181b; /* Default page and component background. */
   --ds-color-bg-muted: #27272a; /* Subtle background: secondary buttons, hover states, table headers. */
   --ds-color-bg-scrim: rgb(0 0 0 / 0.7); /* Backdrop behind modal dialogs. */
@@ -64,5 +78,184 @@
   --ds-color-border-strong: #71717a; /* Borders that identify form controls: at least 3:1 against the surface (WCAG 1.4.11). */
   --ds-color-feedback-danger: #f87171; /* Errors and destructive states: text, borders and icons. */
   --ds-color-focus-ring: #a5b4fc; /* Keyboard focus outline. */
+  --ds-font-family-body:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial,
+    sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* Text of the whole interface. */
   --ds-radius-control: 0.375rem; /* Buttons, inputs, selects and other interactive controls. */
+  --ds-radius-indicator: 0.375rem; /* Checkboxes and other small selection indicators. Keep it small: a large radius turns a checkbox into a circle that reads as a radio button. */
+}
+
+/* jacquard · high-contrast */
+[data-brand="jacquard"][data-mode="high-contrast"],
+[data-mode="high-contrast"]:not([data-brand]) {
+  --ds-color-bg-surface: #ffffff; /* Default page and component background. */
+  --ds-color-bg-muted: #f4f4f5; /* Subtle background: secondary buttons, hover states, table headers. */
+  --ds-color-bg-scrim: rgb(0 0 0 / 0.7); /* Backdrop behind modal dialogs. */
+  --ds-color-text-primary: #09090b; /* Body text and headings. */
+  --ds-color-text-secondary: #27272a; /* Descriptions, hints and other supporting text. */
+  --ds-color-action-primary: #312e81; /* Background of primary actions. */
+  --ds-color-action-primary-text: #ffffff; /* Text and icons on color.action.primary. */
+  --ds-color-border-default: #3f3f46; /* Decorative borders and dividers only: below 3:1, never the only boundary of a control. */
+  --ds-color-border-strong: #09090b; /* Borders that identify form controls: at least 3:1 against the surface (WCAG 1.4.11). */
+  --ds-color-feedback-danger: #991b1b; /* Errors and destructive states: text, borders and icons. */
+  --ds-color-focus-ring: #312e81; /* Keyboard focus outline. */
+  --ds-font-family-body:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial,
+    sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* Text of the whole interface. */
+  --ds-radius-control: 0.375rem; /* Buttons, inputs, selects and other interactive controls. */
+  --ds-radius-indicator: 0.375rem; /* Checkboxes and other small selection indicators. Keep it small: a large radius turns a checkbox into a circle that reads as a radio button. */
+}
+
+/* calico · light */
+[data-brand="calico"][data-mode="light"],
+[data-brand="calico"]:not([data-mode]) {
+  --ds-color-bg-surface: #ffffff; /* Default page and component background. */
+  --ds-color-bg-muted: #f5f5f4; /* Subtle background: secondary buttons, hover states, table headers. */
+  --ds-color-bg-scrim: rgb(12 10 9 / 0.6); /* Backdrop behind modal dialogs. */
+  --ds-color-text-primary: #1c1917; /* Body text and headings. */
+  --ds-color-text-secondary: #57534e; /* Descriptions, hints and other supporting text. */
+  --ds-color-action-primary: #c2410c; /* Background of primary actions. */
+  --ds-color-action-primary-text: #ffffff; /* Text and icons on color.action.primary. */
+  --ds-color-border-default: #d6d3d1; /* Decorative borders and dividers only: below 3:1, never the only boundary of a control. */
+  --ds-color-border-strong: #78716c; /* Borders that identify form controls: at least 3:1 against the surface (WCAG 1.4.11). */
+  --ds-color-feedback-danger: #b91c1c; /* Errors and destructive states: text, borders and icons. */
+  --ds-color-focus-ring: #c2410c; /* Keyboard focus outline. */
+  --ds-font-family-body:
+    "Nunito Variable", ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji"; /* Text of the whole interface. */
+  --ds-radius-control: 0.75rem; /* Buttons, inputs, selects and other interactive controls. */
+  --ds-radius-indicator: 0.25rem; /* Checkboxes and other small selection indicators. Keep it small: a large radius turns a checkbox into a circle that reads as a radio button. */
+}
+
+/* calico · dark */
+[data-brand="calico"][data-mode="dark"] {
+  --ds-color-bg-surface: #1c1917; /* Default page and component background. */
+  --ds-color-bg-muted: #292524; /* Subtle background: secondary buttons, hover states, table headers. */
+  --ds-color-bg-scrim: rgb(0 0 0 / 0.7); /* Backdrop behind modal dialogs. */
+  --ds-color-text-primary: #fafaf9; /* Body text and headings. */
+  --ds-color-text-secondary: #a8a29e; /* Descriptions, hints and other supporting text. */
+  --ds-color-action-primary: #fdba74; /* Background of primary actions. */
+  --ds-color-action-primary-text: #431407; /* Text and icons on color.action.primary. */
+  --ds-color-border-default: #44403c; /* Decorative borders and dividers only: below 3:1, never the only boundary of a control. */
+  --ds-color-border-strong: #78716c; /* Borders that identify form controls: at least 3:1 against the surface (WCAG 1.4.11). */
+  --ds-color-feedback-danger: #f87171; /* Errors and destructive states: text, borders and icons. */
+  --ds-color-focus-ring: #fdba74; /* Keyboard focus outline. */
+  --ds-font-family-body:
+    "Nunito Variable", ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji"; /* Text of the whole interface. */
+  --ds-radius-control: 0.75rem; /* Buttons, inputs, selects and other interactive controls. */
+  --ds-radius-indicator: 0.25rem; /* Checkboxes and other small selection indicators. Keep it small: a large radius turns a checkbox into a circle that reads as a radio button. */
+}
+
+/* calico · high-contrast */
+[data-brand="calico"][data-mode="high-contrast"] {
+  --ds-color-bg-surface: #ffffff; /* Default page and component background. */
+  --ds-color-bg-muted: #f5f5f4; /* Subtle background: secondary buttons, hover states, table headers. */
+  --ds-color-bg-scrim: rgb(0 0 0 / 0.7); /* Backdrop behind modal dialogs. */
+  --ds-color-text-primary: #0c0a09; /* Body text and headings. */
+  --ds-color-text-secondary: #292524; /* Descriptions, hints and other supporting text. */
+  --ds-color-action-primary: #7c2d12; /* Background of primary actions. */
+  --ds-color-action-primary-text: #ffffff; /* Text and icons on color.action.primary. */
+  --ds-color-border-default: #44403c; /* Decorative borders and dividers only: below 3:1, never the only boundary of a control. */
+  --ds-color-border-strong: #0c0a09; /* Borders that identify form controls: at least 3:1 against the surface (WCAG 1.4.11). */
+  --ds-color-feedback-danger: #991b1b; /* Errors and destructive states: text, borders and icons. */
+  --ds-color-focus-ring: #7c2d12; /* Keyboard focus outline. */
+  --ds-font-family-body:
+    "Nunito Variable", ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji"; /* Text of the whole interface. */
+  --ds-radius-control: 0.75rem; /* Buttons, inputs, selects and other interactive controls. */
+  --ds-radius-indicator: 0.25rem; /* Checkboxes and other small selection indicators. Keep it small: a large radius turns a checkbox into a circle that reads as a radio button. */
+}
+
+/* No data-mode: follow the user's preference. */
+@media (prefers-color-scheme: dark) {
+  /* jacquard · dark */
+  :root:not([data-brand]):not([data-mode]),
+  [data-brand="jacquard"]:not([data-mode]) {
+    --ds-color-bg-surface: #18181b; /* Default page and component background. */
+    --ds-color-bg-muted: #27272a; /* Subtle background: secondary buttons, hover states, table headers. */
+    --ds-color-bg-scrim: rgb(0 0 0 / 0.7); /* Backdrop behind modal dialogs. */
+    --ds-color-text-primary: #fafafa; /* Body text and headings. */
+    --ds-color-text-secondary: #a1a1aa; /* Descriptions, hints and other supporting text. */
+    --ds-color-action-primary: #a5b4fc; /* Background of primary actions. */
+    --ds-color-action-primary-text: #1e1b4b; /* Text and icons on color.action.primary. */
+    --ds-color-border-default: #3f3f46; /* Decorative borders and dividers only: below 3:1, never the only boundary of a control. */
+    --ds-color-border-strong: #71717a; /* Borders that identify form controls: at least 3:1 against the surface (WCAG 1.4.11). */
+    --ds-color-feedback-danger: #f87171; /* Errors and destructive states: text, borders and icons. */
+    --ds-color-focus-ring: #a5b4fc; /* Keyboard focus outline. */
+    --ds-font-family-body:
+      -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial,
+      sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* Text of the whole interface. */
+    --ds-radius-control: 0.375rem; /* Buttons, inputs, selects and other interactive controls. */
+    --ds-radius-indicator: 0.375rem; /* Checkboxes and other small selection indicators. Keep it small: a large radius turns a checkbox into a circle that reads as a radio button. */
+  }
+
+  /* calico · dark */
+  [data-brand="calico"]:not([data-mode]) {
+    --ds-color-bg-surface: #1c1917; /* Default page and component background. */
+    --ds-color-bg-muted: #292524; /* Subtle background: secondary buttons, hover states, table headers. */
+    --ds-color-bg-scrim: rgb(0 0 0 / 0.7); /* Backdrop behind modal dialogs. */
+    --ds-color-text-primary: #fafaf9; /* Body text and headings. */
+    --ds-color-text-secondary: #a8a29e; /* Descriptions, hints and other supporting text. */
+    --ds-color-action-primary: #fdba74; /* Background of primary actions. */
+    --ds-color-action-primary-text: #431407; /* Text and icons on color.action.primary. */
+    --ds-color-border-default: #44403c; /* Decorative borders and dividers only: below 3:1, never the only boundary of a control. */
+    --ds-color-border-strong: #78716c; /* Borders that identify form controls: at least 3:1 against the surface (WCAG 1.4.11). */
+    --ds-color-feedback-danger: #f87171; /* Errors and destructive states: text, borders and icons. */
+    --ds-color-focus-ring: #fdba74; /* Keyboard focus outline. */
+    --ds-font-family-body:
+      "Nunito Variable", ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji",
+      "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* Text of the whole interface. */
+    --ds-radius-control: 0.75rem; /* Buttons, inputs, selects and other interactive controls. */
+    --ds-radius-indicator: 0.25rem; /* Checkboxes and other small selection indicators. Keep it small: a large radius turns a checkbox into a circle that reads as a radio button. */
+  }
+}
+
+/* No data-mode: follow the user's preference. */
+@media (prefers-contrast: more) {
+  /* jacquard · high-contrast */
+  :root:not([data-brand]):not([data-mode]),
+  [data-brand="jacquard"]:not([data-mode]) {
+    --ds-color-bg-surface: #ffffff; /* Default page and component background. */
+    --ds-color-bg-muted: #f4f4f5; /* Subtle background: secondary buttons, hover states, table headers. */
+    --ds-color-bg-scrim: rgb(0 0 0 / 0.7); /* Backdrop behind modal dialogs. */
+    --ds-color-text-primary: #09090b; /* Body text and headings. */
+    --ds-color-text-secondary: #27272a; /* Descriptions, hints and other supporting text. */
+    --ds-color-action-primary: #312e81; /* Background of primary actions. */
+    --ds-color-action-primary-text: #ffffff; /* Text and icons on color.action.primary. */
+    --ds-color-border-default: #3f3f46; /* Decorative borders and dividers only: below 3:1, never the only boundary of a control. */
+    --ds-color-border-strong: #09090b; /* Borders that identify form controls: at least 3:1 against the surface (WCAG 1.4.11). */
+    --ds-color-feedback-danger: #991b1b; /* Errors and destructive states: text, borders and icons. */
+    --ds-color-focus-ring: #312e81; /* Keyboard focus outline. */
+    --ds-font-family-body:
+      -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial,
+      sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* Text of the whole interface. */
+    --ds-radius-control: 0.375rem; /* Buttons, inputs, selects and other interactive controls. */
+    --ds-radius-indicator: 0.375rem; /* Checkboxes and other small selection indicators. Keep it small: a large radius turns a checkbox into a circle that reads as a radio button. */
+  }
+
+  /* calico · high-contrast */
+  [data-brand="calico"]:not([data-mode]) {
+    --ds-color-bg-surface: #ffffff; /* Default page and component background. */
+    --ds-color-bg-muted: #f5f5f4; /* Subtle background: secondary buttons, hover states, table headers. */
+    --ds-color-bg-scrim: rgb(0 0 0 / 0.7); /* Backdrop behind modal dialogs. */
+    --ds-color-text-primary: #0c0a09; /* Body text and headings. */
+    --ds-color-text-secondary: #292524; /* Descriptions, hints and other supporting text. */
+    --ds-color-action-primary: #7c2d12; /* Background of primary actions. */
+    --ds-color-action-primary-text: #ffffff; /* Text and icons on color.action.primary. */
+    --ds-color-border-default: #44403c; /* Decorative borders and dividers only: below 3:1, never the only boundary of a control. */
+    --ds-color-border-strong: #0c0a09; /* Borders that identify form controls: at least 3:1 against the surface (WCAG 1.4.11). */
+    --ds-color-feedback-danger: #991b1b; /* Errors and destructive states: text, borders and icons. */
+    --ds-color-focus-ring: #7c2d12; /* Keyboard focus outline. */
+    --ds-font-family-body:
+      "Nunito Variable", ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji",
+      "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* Text of the whole interface. */
+    --ds-radius-control: 0.75rem; /* Buttons, inputs, selects and other interactive controls. */
+    --ds-radius-indicator: 0.25rem; /* Checkboxes and other small selection indicators. Keep it small: a large radius turns a checkbox into a circle that reads as a radio button. */
+  }
 }

@@ -6,7 +6,7 @@ import { join, relative } from "node:path";
 
 export const tokensDir = new URL("../tokens/", import.meta.url).pathname;
 
-export type TokenType = "color" | "dimension";
+export type TokenType = "color" | "dimension" | "fontFamily";
 
 export interface ColorValue {
   colorSpace: string;
@@ -101,7 +101,7 @@ export function resolve(map: Map<string, Token>, path: string, seen: string[] = 
 
 /** Whether a path belongs to the primitive layer (see docs/conventions.md). */
 export function isPrimitive(path: string): boolean {
-  return /^(color\.palette|radius\.scale)\./.test(path);
+  return /^(color\.palette|radius\.scale|font\.stack)\./.test(path);
 }
 
 /** CSS custom property name for a token path, per the --ds-* contract. */
@@ -120,6 +120,10 @@ export function cssValue(type: TokenType | undefined, value: unknown): string {
   if (type === "dimension") {
     const { value: amount, unit } = value as DimensionValue;
     return `${amount}${unit}`;
+  }
+  if (type === "fontFamily") {
+    const names = Array.isArray(value) ? (value as string[]) : [value as string];
+    return names.map((name) => (/\s/.test(name) ? `"${name}"` : name)).join(", ");
   }
   throw new Error(`No CSS conversion for type ${String(type)}`);
 }

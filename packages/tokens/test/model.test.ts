@@ -13,8 +13,8 @@ import {
   tokenMap,
 } from "./dtcg.js";
 
-const brands = ["jacquard"];
-const modes = ["light", "dark"];
+const brands = ["jacquard", "calico"];
+const modes = ["light", "dark", "high-contrast"];
 
 const primitiveFiles = tokenFiles("primitives");
 const semanticFiles = tokenFiles("semantic");
@@ -58,7 +58,7 @@ describe("naming", () => {
     for (const part of path.split(".")) expect(part).toMatch(segment);
   });
 
-  test("primitives live under color.palette and radius.scale", () => {
+  test("primitives live under color.palette, radius.scale and font.stack", () => {
     for (const path of primitives.keys()) expect(isPrimitive(path), path).toBe(true);
   });
 
@@ -72,7 +72,7 @@ describe("primitives", () => {
     "%s is a typed literal value",
     (_path, token) => {
       expect(referenceOf(token.value)).toBeUndefined();
-      expect(["color", "dimension"]).toContain(token.type);
+      expect(["color", "dimension", "fontFamily"]).toContain(token.type);
     },
   );
 
@@ -122,11 +122,21 @@ describe("semantic tokens", () => {
     },
   );
 
-  test.each(brands)("%s: light and dark define the same tokens", (brand) => {
-    const [light, dark] = modes.map((mode) =>
-      [...tokenMap([`semantic/${brand}/${mode}.tokens.json`]).keys()].sort(),
-    );
-    expect(dark).toEqual(light);
+  test("every brand and mode file defines the same tokens", () => {
+    const sets = brands.flatMap((brand) => [
+      [`${brand}/base`, [...tokenMap([`semantic/${brand}/base.tokens.json`]).keys()].sort()],
+      ...modes.map((mode) => [
+        `${brand}/modes`,
+        [...tokenMap([`semantic/${brand}/${mode}.tokens.json`]).keys()].sort(),
+      ]),
+    ]);
+    const [, firstBase] = sets.find(([name]) => (name as string).endsWith("/base"))!;
+    const [, firstMode] = sets.find(([name]) => (name as string).endsWith("/modes"))!;
+    for (const [name, keys] of sets) {
+      expect(keys, name as string).toEqual(
+        (name as string).endsWith("/base") ? firstBase : firstMode,
+      );
+    }
   });
 
   test.each(brands.flatMap((brand) => modes.map((mode) => [brand, mode])))(

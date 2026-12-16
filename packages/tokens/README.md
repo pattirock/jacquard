@@ -18,20 +18,37 @@ pnpm add @pmateos/tokens
 ```
 
 You get semantic utilities such as `bg-surface`, `text-fg`, `bg-primary`, `border-border-strong`,
-`text-danger` and `rounded-control`, backed by runtime `--ds-*` variables.
+`text-danger`, `rounded-control` and `font-sans`, backed by runtime `--ds-*` variables.
 
-## Modes
+## Brands and modes
 
-Set `data-mode` on any ancestor, usually `<html>`:
+Set `data-brand` and `data-mode` on the same element, usually `<html>`:
 
 ```html
-<html data-mode="dark">
+<html data-brand="calico" data-mode="dark">
   …
 </html>
 ```
 
-`light` (default) and `dark` are available. Brands and a high-contrast mode arrive with the token
-pipeline (Project 2 of the roadmap), generated from Figma variables with Style Dictionary.
+| Attribute    | Values                           | When missing                 |
+| ------------ | -------------------------------- | ---------------------------- |
+| `data-brand` | `jacquard`, `calico`             | `jacquard`                   |
+| `data-mode`  | `light`, `dark`, `high-contrast` | The user's system preference |
+
+Without `data-mode`, `prefers-color-scheme: dark` selects `dark` and `prefers-contrast: more`
+selects `high-contrast`. An explicit `data-mode` always wins.
+
+The **calico** brand uses Nunito. Load it in your app (self-hosted, no external requests):
+
+```bash
+pnpm add @fontsource-variable/nunito
+```
+
+```ts
+import "@fontsource-variable/nunito";
+```
+
+Without it, Safari falls back to the system's rounded font and other browsers to the UI font.
 
 ## Public contract
 
@@ -39,7 +56,7 @@ pipeline (Project 2 of the roadmap), generated from Figma variables with Style D
 - The `--ds-*` variable names and the Tailwind theme keys they map to.
 
 Breaking either is a major version change. A contract test in this package checks that every
-mode defines every variable the Tailwind theme uses.
+brand and mode defines every variable the Tailwind theme uses.
 
 ## Source of truth
 
@@ -49,9 +66,10 @@ layers:
 
 ```text
 tokens/
-├── primitives/          color.palette.*, radius.scale.*   literal values, never used by components
-├── semantic/jacquard/   base, light, dark                 aliases of primitives, per brand and mode
-└── component/           (empty)                           aliases of semantic tokens, when needed
+├── primitives/          color.palette.*, radius.scale.*, font.stack.*   literal values, never used by components
+├── semantic/jacquard/   base, light, dark, high-contrast                aliases of primitives, per brand and mode
+├── semantic/calico/     base, light, dark, high-contrast
+└── component/           (empty)                                         aliases of semantic tokens, when needed
 ```
 
 - [Conventions](docs/conventions.md): layers, naming and how a token becomes a `--ds-*` variable.
@@ -59,7 +77,7 @@ tokens/
 - [tokens-002 · Theming with Tailwind CSS v4: what theme.css emits](docs/adr/002-theming-with-tailwind.md)
 
 `src/theme.css` is generated from those tokens with Style Dictionary and committed; a test fails if
-it is out of date. Only semantic tokens reach the CSS, with values resolved per mode
+it is out of date. Only semantic tokens reach the CSS, with values resolved per brand and mode
 ([tokens-002](docs/adr/002-theming-with-tailwind.md)).
 
 ## Development
