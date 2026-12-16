@@ -5,6 +5,19 @@
     "control": {
       "$value": "{radius.scale.md}",
       "$description": "Buttons, inputs, selects and other interactive controls."
+    },
+    "indicator": {
+      "$value": "{radius.scale.md}",
+      "$description": "Checkboxes and other small selection indicators. Keep it small: a large radius turns a checkbox into a circle that reads as a radio button."
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "family": {
+      "body": {
+        "$value": "{font.stack.system-sans}",
+        "$description": "Text of the whole interface."
+      }
     }
   }
 }

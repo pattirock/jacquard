@@ -23,7 +23,7 @@ const twMerge = extendTailwindMerge({
         "focus",
         "scrim",
       ],
-      radius: ["control"],
+      radius: ["control", "indicator"],
     },
   },
 });

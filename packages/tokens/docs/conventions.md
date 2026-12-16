@@ -35,21 +35,21 @@ every rule marked ✅.
 
 ## Layers
 
-| Layer     | Folder                     | Namespace                           | Value                         | Used by                                |
-| --------- | -------------------------- | ----------------------------------- | ----------------------------- | -------------------------------------- |
-| Primitive | `tokens/primitives/`       | `color.palette.*`, `radius.scale.*` | ✅ Literal values only        | ✅ Other tokens only, never components |
-| Semantic  | `tokens/semantic/<brand>/` | `color.<role>.*`, `radius.<role>`   | ✅ Aliases of primitives only | Components and Tailwind utilities      |
-| Component | `tokens/component/`        | `<component>.<part>.<property>`     | ✅ Aliases of semantic tokens | One component, when needed             |
+| Layer     | Folder                     | Namespace                                               | Value                         | Used by                                |
+| --------- | -------------------------- | ------------------------------------------------------- | ----------------------------- | -------------------------------------- |
+| Primitive | `tokens/primitives/`       | `color.palette.*`, `radius.scale.*`, `font.stack.*`     | ✅ Literal values only        | ✅ Other tokens only, never components |
+| Semantic  | `tokens/semantic/<brand>/` | `color.<role>.*`, `radius.<role>`, `font.family.<role>` | ✅ Aliases of primitives only | Components and Tailwind utilities      |
+| Component | `tokens/component/`        | `<component>.<part>.<property>`                         | ✅ Aliases of semantic tokens | One component, when needed             |
 
 - **Primitives** describe what a value _is_ (`color.palette.zinc.500`). They know nothing about
   brands or modes.
 - **Semantic tokens** describe what a value is _for_ (`color.border.strong`). They are the only layer
   that changes between brands and modes, and the only one components should use.
   - ✅ Every semantic token has a `$description` that says where to use it (and where not to).
-  - `base.tokens.json` holds the brand's mode-independent tokens (radius, later typography);
-    `light.tokens.json`, `dark.tokens.json` (and `high-contrast.tokens.json` in Phase 2) hold the
-    colours of each mode.
-  - ✅ Every mode of a brand defines exactly the same tokens.
+  - `base.tokens.json` holds the brand's mode-independent tokens (radius, font);
+    `light.tokens.json`, `dark.tokens.json` and `high-contrast.tokens.json` hold the colours of
+    each mode.
+  - ✅ Every brand and every mode define exactly the same tokens.
 - **Component tokens** are the exception, not the rule. Add one only when a component needs a value
   that differs from the semantic layer _and_ must be themable per brand or mode. The layer is empty
   today.
@@ -104,10 +104,21 @@ None exist yet. When they arrive ([tokens-002](adr/002-theming-with-tailwind.md)
   (`--text-*`, `--leading-*`, `--font-weight-*`, `--tracking-*`, `--font-*`).
 - **Shadows** are emitted as one shorthand `box-shadow` value for `--shadow-*`.
 
+## Brands and modes
+
+Each brand is a folder under `tokens/semantic/` with `base`, `light`, `dark` and `high-contrast`
+files. The build emits one rule per brand × mode, selected with `data-brand` and `data-mode` on the
+same element, plus `prefers-color-scheme` / `prefers-contrast` fallbacks when `data-mode` is not set
+([tokens-002](adr/002-theming-with-tailwind.md#brands-modes-and-preferences)). The first brand
+(`jacquard`) and mode (`light`) are the defaults.
+
+To add a brand: create its folder with the four files (same tokens as the others), add it to
+`brands` in `build/theme.mjs`, run the build, and check its six-combination story in Storybook.
+
 ## Adding a semantic token
 
-1. Add it to every mode file of every brand under `tokens/semantic/`, aliasing a primitive, with a
-   `$description`.
+1. Add it to every file of every brand under `tokens/semantic/` (`base` if it does not depend on
+   the mode), aliasing a primitive, with a `$description`.
 2. Give it a Tailwind key in `build/tailwind.mjs`.
 3. Run `pnpm --filter @pmateos/tokens build` and commit `src/theme.css`.
 4. Add a `minor` changeset for `@pmateos/tokens` (a new variable extends the contract).

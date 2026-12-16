@@ -8,39 +8,91 @@ Jacquard themes with CSS variables. Components use Tailwind utilities such as `b
 point to runtime variables such as `--ds-color-action-primary`. Changing the values of those
 variables re-themes everything below, with no component changes and no CSS-in-JS.
 
-## Modes
+The values come from design tokens in `@pmateos/tokens` (W3C DTCG format), built with Style
+Dictionary into `@pmateos/tokens/theme.css`.
 
-Set `data-mode` on any ancestor. Overlays render in a portal at the end of `<body>`, so set it on
-`<html>` for app-wide themes:
+## Brands and modes
+
+Two attributes choose the theme. Put both on the same element, usually `<html>`, so overlays
+rendered in portals (Dialog, Tooltip, Toast) follow it too:
 
 ```html
-<html data-mode="dark">
+<html data-brand="calico" data-mode="dark">
   …
 </html>
 ```
 
-| Mode                     | Status                                 |
-| ------------------------ | -------------------------------------- |
-| `light`                  | Default                                |
-| `dark`                   | Available                              |
-| High contrast and brands | Coming with Project 2 (token pipeline) |
+| Attribute    | Values                           | When missing                 |
+| ------------ | -------------------------------- | ---------------------------- |
+| `data-brand` | `jacquard`, `calico`             | `jacquard`                   |
+| `data-mode`  | `light`, `dark`, `high-contrast` | The user's system preference |
+
+Use the **Brand** and **Mode** toolbars above to switch every story, or open
+**Theming › Brands and modes** to see the same components in all six combinations.
+
+### System preferences
+
+When `data-mode` is not set, the page follows the operating system:
+
+- `prefers-color-scheme: dark` selects `dark`.
+- `prefers-contrast: more` selects `high-contrast` (it wins when both are on).
+
+Setting `data-mode` always overrides the preference, so an in-app theme switch keeps working.
+
+### Subtrees
+
+A wrapper can switch theme for part of the page. It inherits nothing from the outer
+attributes, so repeat both when the brand is not the default:
+
+```html
+<div data-brand="calico" data-mode="dark">…</div>
+```
+
+## The brands
+
+|          | Jacquard         | Calico                                             |
+| -------- | ---------------- | -------------------------------------------------- |
+| Primary  | Indigo           | Terracotta                                         |
+| Neutrals | Cool grey (zinc) | Warm grey (stone)                                  |
+| Corners  | `0.375rem`       | `0.75rem` (checkboxes `0.25rem`)                   |
+| Font     | System UI font   | Nunito, with the system's rounded font as fallback |
+
+Calico's font must be loaded by the app. It is self-hosted from npm, with no external requests:
+
+```bash
+pnpm add @fontsource-variable/nunito
+```
+
+```ts
+import "@fontsource-variable/nunito";
+```
+
+Without it, Safari uses the system's rounded font and other browsers the system UI font.
+
+## High contrast
+
+`high-contrast` is a light theme with text at 13:1 or more against its background (WCAG AAA),
+borders of form controls at full strength and darker primary colours. It is meant for users who ask
+their system for more contrast, not as a style.
 
 ## Semantic tokens
 
-| Utility                | Use                                           |
-| ---------------------- | --------------------------------------------- |
-| `bg-surface`           | Page and component backgrounds                |
-| `bg-surface-muted`     | Subtle backgrounds (secondary buttons, hover) |
-| `text-fg`              | Primary text                                  |
-| `text-fg-muted`        | Secondary text, help text                     |
-| `bg-primary`           | Primary actions, selected states              |
-| `text-primary-fg`      | Text and icons on `bg-primary`                |
-| `border-border`        | Decorative borders and separators (1.5:1)     |
-| `border-border-strong` | Form control borders (≥ 3:1, WCAG 1.4.11)     |
-| `text-danger`          | Errors                                        |
-| `outline-focus`        | Focus ring                                    |
-| `bg-scrim`             | Backdrop behind modals                        |
-| `rounded-control`      | Corner radius of controls                     |
+| Utility                | Use                                                 |
+| ---------------------- | --------------------------------------------------- |
+| `bg-surface`           | Page and component backgrounds                      |
+| `bg-surface-muted`     | Subtle backgrounds (secondary buttons, hover)       |
+| `text-fg`              | Primary text                                        |
+| `text-fg-muted`        | Secondary text, help text                           |
+| `bg-primary`           | Primary actions, selected states                    |
+| `text-primary-fg`      | Text and icons on `bg-primary`                      |
+| `border-border`        | Decorative borders and separators (below 3:1)       |
+| `border-border-strong` | Form control borders (≥ 3:1, WCAG 1.4.11)           |
+| `text-danger`          | Errors                                              |
+| `outline-focus`        | Focus ring                                          |
+| `bg-scrim`             | Backdrop behind modals                              |
+| `rounded-control`      | Corner radius of buttons, inputs and other controls |
+| `rounded-indicator`    | Corner radius of checkboxes (stays visibly square)  |
+| `font-sans`            | Interface font                                      |
 
-Never use raw palette utilities (`bg-indigo-700`) in components: a test in `@pmateos/ui` guards
-it.
+Never use raw palette utilities (`bg-indigo-700`) in components: they do not change with the brand
+or the mode. A test in `@pmateos/ui` guards it.

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "font": {
+    "$description": "Font stacks. Only other tokens may reference them.",
+    "stack": {
+      "$type": "fontFamily",
+      "system-sans": {
+        "$value": [
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "Noto Sans",
+          "Arial",
+          "sans-serif",
+          "Apple Color Emoji",
+          "Segoe UI Emoji",
+          "Segoe UI Symbol",
+          "Noto Color Emoji"
+        ],
+        "$description": "The operating system's UI font. Same stack as Tailwind's default font-sans."
+      },
+      "rounded": {
+        "$value": [
+          "Nunito Variable",
+          "ui-rounded",
+          "SF Pro Rounded",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "Noto Sans",
+          "Arial",
+          "sans-serif",
+          "Apple Color Emoji",
+          "Segoe UI Emoji",
+          "Segoe UI Symbol",
+          "Noto Color Emoji"
+        ],
+        "$description": "Rounded sans. Nunito must be loaded by the app (@fontsource-variable/nunito); otherwise falls back to the system's rounded font (Safari) or its UI font."
+      }
+    }
+  }
+}
