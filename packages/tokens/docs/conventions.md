@@ -7,8 +7,9 @@ every rule marked ✅.
 
 - ✅ Tokens follow the [DTCG Format Module 2025.10](https://www.designtokens.org/TR/2025.10/format/),
   the first stable version of the W3C Design Tokens Community Group specification.
-- Files use the `.tokens.json` extension and declare
-  `"$schema": "https://www.designtokens.org/schemas/2025.10/format.json"`.
+- ✅ Files use the `.tokens.json` extension, declare
+  `"$schema": "https://www.designtokens.org/schemas/2025.10/format.json"` and validate against that
+  official schema (vendored in `test/schema/`).
 - ✅ Colours are objects in the `srgb` colour space, with `components` between 0 and 1 and a `hex`
   that matches them. Translucent colours add `alpha`.
 - ✅ Dimensions are objects: `{ "value": 0.375, "unit": "rem" }`, in `rem` or `px`.
@@ -103,6 +104,19 @@ None exist yet. When they arrive ([tokens-002](adr/002-theming-with-tailwind.md)
 - **Typography** is expanded into one variable per property, matching Tailwind's namespaces
   (`--text-*`, `--leading-*`, `--font-weight-*`, `--tracking-*`, `--font-*`).
 - **Shadows** are emitted as one shorthand `box-shadow` value for `--shadow-*`.
+
+## Quality gates
+
+| Check                                                          | Where                                                       |
+| -------------------------------------------------------------- | ----------------------------------------------------------- |
+| Every file is valid DTCG 2025.10 (official JSON Schema)        | `test/schema.test.ts`                                       |
+| Layers, names, aliases resolve (no missing targets, no cycles) | `test/model.test.ts`                                        |
+| WCAG contrast of every semantic pair in every brand and mode   | `test/contrast.test.ts` → [`docs/contrast.md`](contrast.md) |
+| `theme.css` matches the tokens and the public contract         | `test/build.test.ts`, `test/contract.test.ts`               |
+| Components use semantic tokens only                            | ESLint `jacquard/no-raw-design-values` in `@pmateos/ui`     |
+| Every story in every brand and mode: axe and screenshots       | `apps/docs/visual/` (CI, on every pull request)             |
+
+Contrast minimums: text 4.5:1 and interface 3:1; in `high-contrast`, text 7:1 and interface 4.5:1.
 
 ## Brands and modes
 

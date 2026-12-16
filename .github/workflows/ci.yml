@@ -53,7 +53,8 @@ jobs:
         run: pnpm turbo run lint typecheck test build check:dist
 
       # Storybook in a real browser: axe (WCAG, colour contrast included) and visual
-      # regression, for every story in light and dark mode. See apps/docs/README.md.
+      # regression, for every story in every brand and mode, so a token change is checked
+      # against every component. See apps/docs/README.md.
       - name: Build Storybook (cached if already built above)
         run: pnpm turbo run build --filter=docs...
 

@@ -16,18 +16,21 @@ For live changes to components while running `dev`, also run `pnpm --filter @pma
 
 ## Theme toolbar
 
-The **Mode** toolbar switches every story between light and dark. The global decorator sets
-`data-mode` (and `data-brand`) on `<html>`, so overlays rendered in portals follow it too.
-Project 2 adds real brands to the **Brand** toolbar.
+The **Brand** (jacquard, calico) and **Mode** (light, dark, high contrast) toolbars switch every
+story. The global decorator sets `data-brand` and `data-mode` on `<html>`, so overlays rendered in
+portals follow it too. **Theming › Brands and modes** shows the six combinations side by side.
 
 ## Tests in a real browser
 
-`pnpm --filter docs test:visual` runs every story in Chromium, in light and dark mode:
+`pnpm --filter docs test:visual` runs every story in Chromium, in every brand and mode (2 × 3).
+Stories tagged `single-theme`, which set their own themes, run once.
 
 1. **Accessibility:** axe with the WCAG 2.x A/AA rules. Unlike the unit tests (jsdom), this
    includes colour contrast.
 2. **Visual regression:** screenshot comparison against the baselines in
-   `visual/__screenshots__`.
+   `visual/__screenshots__` (`<story>--<brand>-<mode>.png`).
+3. **Theme cascade** (`visual/theme-cascade.spec.ts`): how `theme.css` picks a brand and mode from
+   the attributes and the user's `prefers-*` settings, on a blank page.
 
 CI runs both on every PR. Baselines are generated on Linux, because font rendering differs
 between operating systems:

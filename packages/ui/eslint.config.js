@@ -1,3 +1,4 @@
+import designTokens from "@repo/eslint-config/design-tokens";
 import config from "@repo/eslint-config/react";
 
 /**
@@ -15,6 +16,8 @@ const radixWrappers = [
 
 export default [
   ...config,
+  // Colours, radii and fonts only from semantic tokens (packages/tokens/docs/conventions.md).
+  ...designTokens,
   {
     files: ["src/**/*.{ts,tsx}"],
     ignores: radixWrappers,

@@ -16,6 +16,8 @@ catalog:
   typescript-eslint: ^8.38.0
 
   # Design tokens
+  ajv: ^8.20.0
+  ajv-formats: ^3.0.1
   style-dictionary: ^5.8.0
   "@fontsource-variable/nunito": ^5.3.1
 

@@ -6,7 +6,8 @@
   "type": "module",
   "exports": {
     ".": "./index.js",
-    "./react": "./react.js"
+    "./react": "./react.js",
+    "./design-tokens": "./design-tokens.js"
   },
   "dependencies": {
     "@eslint/js": "catalog:",
@@ -16,5 +17,11 @@
   },
   "peerDependencies": {
     "eslint": "^9.0.0"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "eslint": "catalog:"
   }
 }
