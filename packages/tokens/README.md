@@ -56,14 +56,17 @@ tokens/
 
 - [Conventions](docs/conventions.md): layers, naming and how a token becomes a `--ds-*` variable.
 - [tokens-001 · DTCG JSON in the repository is the source of truth](docs/adr/001-dtcg-source-of-truth.md)
+- [tokens-002 · Theming with Tailwind CSS v4: what theme.css emits](docs/adr/002-theming-with-tailwind.md)
 
-`src/theme.css` is still written by hand; a test checks that it matches the DTCG model exactly.
-Style Dictionary will generate it in the next phase.
+`src/theme.css` is generated from those tokens with Style Dictionary and committed; a test fails if
+it is out of date. Only semantic tokens reach the CSS, with values resolved per mode
+([tokens-002](docs/adr/002-theming-with-tailwind.md)).
 
 ## Development
 
 ```bash
-pnpm --filter @pmateos/tokens test        # model rules + theme.css contract (Vitest)
+pnpm --filter @pmateos/tokens build       # tokens/ → src/theme.css (Style Dictionary)
+pnpm --filter @pmateos/tokens test        # model rules, build and theme.css contract (Vitest)
 pnpm --filter @pmateos/tokens typecheck
 ```
 

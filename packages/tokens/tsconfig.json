@@ -1,7 +1,9 @@
 {
   "extends": "@repo/tsconfig/base.json",
   "compilerOptions": {
-    "types": ["node"]
+    "types": ["node"],
+    "allowJs": true,
+    "checkJs": true
   },
-  "include": ["test", "vitest.config.ts"]
+  "include": ["build", "test", "vitest.config.ts"]
 }
