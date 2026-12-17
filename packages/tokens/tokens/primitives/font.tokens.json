@@ -19,7 +19,12 @@
           "Segoe UI Symbol",
           "Noto Color Emoji"
         ],
-        "$description": "The operating system's UI font. Same stack as Tailwind's default font-sans."
+        "$description": "The operating system's UI font. Same stack as Tailwind's default font-sans.",
+        "$extensions": {
+          "com.pmateos.figma": {
+            "fontFamily": "Inter"
+          }
+        }
       },
       "rounded": {
         "$value": [
@@ -39,7 +44,12 @@
           "Segoe UI Symbol",
           "Noto Color Emoji"
         ],
-        "$description": "Rounded sans. Nunito must be loaded by the app (@fontsource-variable/nunito); otherwise falls back to the system's rounded font (Safari) or its UI font."
+        "$description": "Rounded sans. Nunito must be loaded by the app (@fontsource-variable/nunito); otherwise falls back to the system's rounded font (Safari) or its UI font.",
+        "$extensions": {
+          "com.pmateos.figma": {
+            "fontFamily": "Nunito"
+          }
+        }
       }
     }
   }

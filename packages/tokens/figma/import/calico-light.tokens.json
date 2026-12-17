@@ -1,0 +1,176 @@
+{
+  "radius": {
+    "control": {
+      "$type": "dimension",
+      "$value": "{radius.scale.xl}",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "radius/scale/xl"
+        }
+      },
+      "$description": "Buttons, inputs, selects and other interactive controls."
+    },
+    "indicator": {
+      "$type": "dimension",
+      "$value": "{radius.scale.sm}",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "radius/scale/sm"
+        }
+      },
+      "$description": "Checkboxes and other small selection indicators. Keep it small: a large radius turns a checkbox into a circle that reads as a radio button."
+    }
+  },
+  "font": {
+    "family": {
+      "body": {
+        "$type": "fontFamily",
+        "$value": "{font.stack.rounded}",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Primitives",
+            "targetVariableName": "font/stack/rounded"
+          }
+        },
+        "$description": "Text of the whole interface."
+      }
+    }
+  },
+  "color": {
+    "bg": {
+      "surface": {
+        "$type": "color",
+        "$value": "{color.palette.white}",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Primitives",
+            "targetVariableName": "color/palette/white"
+          }
+        },
+        "$description": "Default page and component background."
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{color.palette.stone.100}",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Primitives",
+            "targetVariableName": "color/palette/stone/100"
+          }
+        },
+        "$description": "Subtle background: secondary buttons, hover states, table headers."
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "{color.palette.overlay.stone-950-60}",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Primitives",
+            "targetVariableName": "color/palette/overlay/stone-950-60"
+          }
+        },
+        "$description": "Backdrop behind modal dialogs."
+      }
+    },
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.palette.stone.900}",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Primitives",
+            "targetVariableName": "color/palette/stone/900"
+          }
+        },
+        "$description": "Body text and headings."
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.palette.stone.600}",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Primitives",
+            "targetVariableName": "color/palette/stone/600"
+          }
+        },
+        "$description": "Descriptions, hints and other supporting text."
+      }
+    },
+    "action": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.palette.orange.700}",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Primitives",
+            "targetVariableName": "color/palette/orange/700"
+          }
+        },
+        "$description": "Background of primary actions."
+      },
+      "primary-text": {
+        "$type": "color",
+        "$value": "{color.palette.white}",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Primitives",
+            "targetVariableName": "color/palette/white"
+          }
+        },
+        "$description": "Text and icons on color.action.primary."
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.palette.stone.300}",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Primitives",
+            "targetVariableName": "color/palette/stone/300"
+          }
+        },
+        "$description": "Decorative borders and dividers only: below 3:1, never the only boundary of a control."
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.palette.stone.500}",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Primitives",
+            "targetVariableName": "color/palette/stone/500"
+          }
+        },
+        "$description": "Borders that identify form controls: at least 3:1 against the surface (WCAG 1.4.11)."
+      }
+    },
+    "feedback": {
+      "danger": {
+        "$type": "color",
+        "$value": "{color.palette.red.700}",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Primitives",
+            "targetVariableName": "color/palette/red/700"
+          }
+        },
+        "$description": "Errors and destructive states: text, borders and icons."
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": "{color.palette.orange.700}",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Primitives",
+            "targetVariableName": "color/palette/orange/700"
+          }
+        },
+        "$description": "Keyboard focus outline."
+      }
+    }
+  }
+}
