@@ -12,6 +12,8 @@ const modes = ["light", "dark", "high-contrast"] as const;
 const meta = {
   title: "Theming/Brands and modes",
   parameters: { layout: "fullscreen" },
+  // Sets its own brands and modes, so the visual suite runs it once, not in every combination.
+  tags: ["single-theme"],
 } satisfies Meta;
 
 export default meta;

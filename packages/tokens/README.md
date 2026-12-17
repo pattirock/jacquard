@@ -72,7 +72,8 @@ tokens/
 └── component/           (empty)                                         aliases of semantic tokens, when needed
 ```
 
-- [Conventions](docs/conventions.md): layers, naming and how a token becomes a `--ds-*` variable.
+- [Conventions](docs/conventions.md): layers, naming, quality gates and how a token becomes a `--ds-*` variable.
+- [Contrast report](docs/contrast.md): WCAG contrast of every semantic pair in every brand and mode.
 - [tokens-001 · DTCG JSON in the repository is the source of truth](docs/adr/001-dtcg-source-of-truth.md)
 - [tokens-002 · Theming with Tailwind CSS v4: what theme.css emits](docs/adr/002-theming-with-tailwind.md)
 
@@ -84,7 +85,8 @@ it is out of date. Only semantic tokens reach the CSS, with values resolved per 
 
 ```bash
 pnpm --filter @pmateos/tokens build       # tokens/ → src/theme.css (Style Dictionary)
-pnpm --filter @pmateos/tokens test        # model rules, build and theme.css contract (Vitest)
+pnpm --filter @pmateos/tokens test        # schema, model rules, contrast, build and contract (Vitest)
+pnpm --filter @pmateos/tokens test -u     # also regenerates docs/contrast.md after a token change
 pnpm --filter @pmateos/tokens typecheck
 ```
 
