@@ -7,11 +7,17 @@ import { errorsOf } from "./validate-dtcg.js";
 
 const files = figmaFiles();
 
-type Token = { $type: string; $value: unknown; $extensions?: Record<string, Record<string, string>> };
+type Token = {
+  $type: string;
+  $value: unknown;
+  $extensions?: Record<string, Record<string, string>>;
+};
 
 function tokensOf(document: object, path: string[] = []): [string, Token][] {
   if ("$value" in document) return [[path.join("/"), document as Token]];
-  return Object.entries(document).flatMap(([key, child]) => tokensOf(child as object, [...path, key]));
+  return Object.entries(document).flatMap(([key, child]) =>
+    tokensOf(child as object, [...path, key]),
+  );
 }
 
 const primitives = new Map(tokensOf(files[0]!.document));
@@ -25,9 +31,12 @@ describe("figma/import", () => {
     },
   );
 
-  test.each(files.map(({ name, document }) => [name, document]))("%s is valid DTCG 2025.10", (_name, document) => {
-    expect(errorsOf(document)).toEqual([]);
-  });
+  test.each(files.map(({ name, document }) => [name, document]))(
+    "%s is valid DTCG 2025.10",
+    (_name, document) => {
+      expect(errorsOf(document)).toEqual([]);
+    },
+  );
 
   test("there is one primitives file and one file per brand × mode", () => {
     expect(files.map((file) => file.name)).toEqual([
@@ -40,8 +49,10 @@ describe("figma/import", () => {
 
   test("primitives only use what Figma can import: sRGB colours, px dimensions, one font name", () => {
     for (const [path, token] of primitives) {
-      if (token.$type === "color") expect((token.$value as { colorSpace: string }).colorSpace, path).toBe("srgb");
-      else if (token.$type === "dimension") expect((token.$value as { unit: string }).unit, path).toBe("px");
+      if (token.$type === "color")
+        expect((token.$value as { colorSpace: string }).colorSpace, path).toBe("srgb");
+      else if (token.$type === "dimension")
+        expect((token.$value as { unit: string }).unit, path).toBe("px");
       else if (token.$type === "fontFamily") expect(typeof token.$value, path).toBe("string");
       else throw new Error(`${path}: unexpected type ${token.$type}`);
     }
@@ -52,7 +63,11 @@ describe("figma/import", () => {
   });
 
   test("every theme file defines the same variables", () => {
-    const [first, ...others] = themes.map(({ document }) => tokensOf(document).map(([path]) => path).sort());
+    const [first, ...others] = themes.map(({ document }) =>
+      tokensOf(document)
+        .map(([path]) => path)
+        .sort(),
+    );
     for (const paths of others) expect(paths).toEqual(first);
   });
 

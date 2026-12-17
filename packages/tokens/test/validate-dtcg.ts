@@ -28,4 +28,3 @@ export function errorsOf(document: unknown): string[] {
     ? []
     : (validate.errors ?? []).map((error) => `${error.instancePath || "/"} ${error.message}`);
 }
-
