@@ -1,11 +1,11 @@
 # tokens-003 · Synchronising with Figma through its native DTCG import and export
 
-|             |                                                                    |
-| ----------- | ------------------------------------------------------------------ |
-| **Status**  | Accepted (repo → Figma); Figma → repo pending a real export sample |
-| **Date**    | 2026-12-17                                                         |
-| **Package** | `@pmateos/tokens`                                                  |
-| **Project** | 2 · Figma → Tokens → Tailwind v4                                   |
+|             |                                          |
+| ----------- | ---------------------------------------- |
+| **Status**  | Accepted (repo → Figma and Figma → repo) |
+| **Date**    | 2026-12-17                               |
+| **Package** | `@pmateos/tokens`                        |
+| **Project** | 2 · Figma → Tokens → Tailwind v4         |
 
 ## Context
 
