@@ -43,10 +43,17 @@
 3. **One collection per brand × mode** while on Starter. On a plan with modes the same six files
    are imported as modes of one collection; nothing in the repository changes.
 4. **Figma → repository goes through a translation step and a pull request.** A designer exports
-   the changed collection and uploads it to a branch from the GitHub web UI; a workflow translates
-   it back (px → rem, font name → stack, Figma names → paths), rebuilds `theme.css`, adds a changeset
-   and opens the PR, where the usual gates (schema, contrast, visual suite) run. The translator is
-   built against a real export, because Figma does not document its export format.
+   the changed collection and uploads it to `figma/export/` on a new branch from the GitHub web UI.
+   The `tokens-sync.yml` workflow runs `build/figma-sync.mjs`, which normalises the export (px →
+   the token's unit, colours from the hex rounded to 4 decimals, alpha only below 1) and writes only
+   real changes. It then rebuilds `theme.css`, the Figma import files and `docs/contrast.md`, adds a
+   patch changeset, deletes the uploaded files and opens the pull request with a table of the
+   changes, where the usual gates (schema, contrast, visual suite) run.
+5. **Figma cannot change the model.** The translator rejects, and applies nothing, when a semantic
+   variable has a value typed by hand instead of an alias to `Primitives`, when a variable was
+   added, removed or points to a primitive of another type, and when a font name changes (the full
+   stack lives only in the repository). A change to a token in `semantic/<brand>/base.tokens.json`
+   is applied with a warning, because it affects every mode of the brand.
 
 ## Consequences
 

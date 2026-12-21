@@ -30,3 +30,8 @@ Differences from the code tokens, because of what Figma accepts:
 2. For each of the six theme files, create a collection with the file's name without the
    extension (for example **`jacquard-light`**) and drag the file into it. Its aliases resolve to
    `Primitives` by name.
+
+## `export/` — from Figma to the repository
+
+Upload files exported from Figma here; the `Tokens sync from Figma` workflow applies them and opens a
+pull request. Steps in [export/README.md](export/README.md).
