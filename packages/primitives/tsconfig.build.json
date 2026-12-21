@@ -1,0 +1,13 @@
+{
+  // Emits one ESM file per module plus .d.ts. tsc keeps directive prologues
+  // ("use client") untouched, which a bundling step would strip. See docs/adr/002.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": "src",
+    "outDir": "dist",
+    "sourceMap": true
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/test-utils"]
+}

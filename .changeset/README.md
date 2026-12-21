@@ -1,6 +1,6 @@
 # Changesets
 
-Every pull request that changes a published package (`@pmateos/tokens`, `@pmateos/ui`) adds a changeset:
+Every pull request that changes a published package (`@pmateos/tokens`, `@pmateos/primitives`, `@pmateos/ui`) adds a changeset:
 
 ```bash
 pnpm changeset
