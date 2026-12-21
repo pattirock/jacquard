@@ -28,7 +28,7 @@
     },
     "action": {
       "primary": {
-        "$value": "{color.palette.orange.700}",
+        "$value": "{color.palette.orange.900}",
         "$description": "Background of primary actions."
       },
       "primary-text": {

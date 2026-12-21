@@ -116,13 +116,13 @@
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
-          "components": [0.7608, 0.2549, 0.0471],
-          "hex": "#c2410c"
+          "components": [0.4863, 0.1765, 0.0706],
+          "hex": "#7c2d12"
         },
         "$extensions": {
           "com.figma.aliasData": {
             "targetVariableSetName": "Primitives",
-            "targetVariableName": "color/palette/orange/700"
+            "targetVariableName": "color/palette/orange/900"
           }
         },
         "$description": "Background of primary actions."

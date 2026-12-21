@@ -114,7 +114,7 @@
   --ds-color-bg-scrim: rgb(12 10 9 / 0.6); /* Backdrop behind modal dialogs. */
   --ds-color-text-primary: #1c1917; /* Body text and headings. */
   --ds-color-text-secondary: #57534e; /* Descriptions, hints and other supporting text. */
-  --ds-color-action-primary: #c2410c; /* Background of primary actions. */
+  --ds-color-action-primary: #7c2d12; /* Background of primary actions. */
   --ds-color-action-primary-text: #ffffff; /* Text and icons on color.action.primary. */
   --ds-color-border-default: #d6d3d1; /* Decorative borders and dividers only: below 3:1, never the only boundary of a control. */
   --ds-color-border-strong: #78716c; /* Borders that identify form controls: at least 3:1 against the surface (WCAG 1.4.11). */

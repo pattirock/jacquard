@@ -44,11 +44,11 @@ interface 3:1 (AA); in high-contrast, text 7:1 (AAA) and interface 4.5:1.
 | calico   | light         | Text on secondary buttons, table headers | `text.primary` on `bg.muted`              | 16.03:1 | 4.5:1   | ✅  |
 | calico   | light         | Descriptions and hints                   | `text.secondary` on `bg.surface`          | 7.63:1  | 4.5:1   | ✅  |
 | calico   | light         | Hints on muted backgrounds               | `text.secondary` on `bg.muted`            | 6.99:1  | 4.5:1   | ✅  |
-| calico   | light         | Primary button label                     | `action.primary-text` on `action.primary` | 5.18:1  | 4.5:1   | ✅  |
+| calico   | light         | Primary button label                     | `action.primary-text` on `action.primary` | 9.37:1  | 4.5:1   | ✅  |
 | calico   | light         | Error messages                           | `feedback.danger` on `bg.surface`         | 6.47:1  | 4.5:1   | ✅  |
 | calico   | light         | Input, checkbox and switch borders       | `border.strong` on `bg.surface`           | 4.80:1  | 3:1     | ✅  |
 | calico   | light         | Control borders on muted backgrounds     | `border.strong` on `bg.muted`             | 4.40:1  | 3:1     | ✅  |
-| calico   | light         | Primary button and checked controls      | `action.primary` on `bg.surface`          | 5.18:1  | 3:1     | ✅  |
+| calico   | light         | Primary button and checked controls      | `action.primary` on `bg.surface`          | 9.37:1  | 3:1     | ✅  |
 | calico   | light         | Error borders on muted backgrounds       | `feedback.danger` on `bg.muted`           | 5.93:1  | 3:1     | ✅  |
 | calico   | light         | Keyboard focus outline                   | `focus.ring` on `bg.surface`              | 5.18:1  | 3:1     | ✅  |
 | calico   | dark          | Body text                                | `text.primary` on `bg.surface`            | 16.75:1 | 4.5:1   | ✅  |
