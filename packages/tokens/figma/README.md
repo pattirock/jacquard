@@ -16,6 +16,8 @@ out of date with `tokens/`.
 Differences from the code tokens, because of what Figma accepts:
 
 - Dimensions are in px (1rem = 16px).
+- Aliases carry the resolved value as `$value` and name their target in
+  `$extensions["com.figma.aliasData"]`; Figma rejects a `{…}` reference to another collection.
 - Each font stack becomes one font name (`$extensions["com.pmateos.figma"].fontFamily`): Inter for
   jacquard, Nunito for calico.
 - The Figma Starter plan has no modes, so each brand × mode is its own collection. On a plan with

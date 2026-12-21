@@ -78,7 +78,9 @@ describe("figma/import", () => {
         expect(alias?.targetVariableSetName, `${name} ${path}`).toBe(primitivesCollection);
         const target = alias!.targetVariableName!;
         expect(primitives.has(target), `${name} ${path} → ${target}`).toBe(true);
-        expect(token.$value).toBe(`{${target.replaceAll("/", ".")}}`);
+        expect(token.$value, `${name} ${path} carries the resolved value`).toEqual(
+          primitives.get(target)!.$value,
+        );
         expect(token.$type).toBe(primitives.get(target)!.$type);
       }
     }

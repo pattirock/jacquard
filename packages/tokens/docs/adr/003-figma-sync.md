@@ -20,13 +20,25 @@
   variables needs Enterprise, and plugins (Tokens Studio and others) add a third format and a
   dependency.
 
+### What a real import and export showed (2026-12-21)
+
+- A semantic variable whose `$value` is a `{color.palette.indigo.700}` reference to another
+  collection makes the whole import fail. With the resolved value as `$value` and
+  `com.figma.aliasData` naming the target, it imports as an alias.
+- Figma's export (sample in `test/fixtures/figma-export/`) differs from what it imports: dimensions
+  come back as `$type: "number"` in px without a unit, font families as `$type: "string"` with
+  `com.figma.type`, hex in upper case, components as float32 (`0.980400025844574`), `alpha` always
+  present, and each variable carries `com.figma.variableId` and `com.figma.scopes`. The mode name is
+  in the root `$extensions["com.figma.modeName"]`. The translator back to the repository has to
+  normalise all of this.
+
 ## Decision
 
 1. **Native import and export only.** No plugin and no REST API.
 2. **Repository → Figma is generated.** `build/figma.mjs` writes `figma/import/`: a `Primitives`
    collection (rem → px, each font stack → the name in `$extensions["com.pmateos.figma"].fontFamily`)
    and one collection per brand × mode whose variables alias `Primitives` through
-   `com.figma.aliasData`. The files are committed and a test fails when they are stale or not valid
+   `com.figma.aliasData`, with the resolved value as `$value`. The files are committed and a test fails when they are stale or not valid
    DTCG.
 3. **One collection per brand × mode** while on Starter. On a plan with modes the same six files
    are imported as modes of one collection; nothing in the repository changes.

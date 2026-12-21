@@ -2,7 +2,7 @@
   "radius": {
     "control": {
       "$type": "dimension",
-      "$value": "{radius.scale.md}",
+      "$value": { "value": 6, "unit": "px" },
       "$extensions": {
         "com.figma.aliasData": {
           "targetVariableSetName": "Primitives",
@@ -13,7 +13,7 @@
     },
     "indicator": {
       "$type": "dimension",
-      "$value": "{radius.scale.md}",
+      "$value": { "value": 6, "unit": "px" },
       "$extensions": {
         "com.figma.aliasData": {
           "targetVariableSetName": "Primitives",
@@ -27,7 +27,7 @@
     "family": {
       "body": {
         "$type": "fontFamily",
-        "$value": "{font.stack.system-sans}",
+        "$value": "Inter",
         "$extensions": {
           "com.figma.aliasData": {
             "targetVariableSetName": "Primitives",
@@ -42,7 +42,7 @@
     "bg": {
       "surface": {
         "$type": "color",
-        "$value": "{color.palette.white}",
+        "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" },
         "$extensions": {
           "com.figma.aliasData": {
             "targetVariableSetName": "Primitives",
@@ -53,7 +53,11 @@
       },
       "muted": {
         "$type": "color",
-        "$value": "{color.palette.zinc.100}",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9569, 0.9569, 0.9608],
+          "hex": "#f4f4f5"
+        },
         "$extensions": {
           "com.figma.aliasData": {
             "targetVariableSetName": "Primitives",
@@ -64,7 +68,12 @@
       },
       "scrim": {
         "$type": "color",
-        "$value": "{color.palette.overlay.zinc-950-60}",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0353, 0.0353, 0.0431],
+          "alpha": 0.6,
+          "hex": "#09090b"
+        },
         "$extensions": {
           "com.figma.aliasData": {
             "targetVariableSetName": "Primitives",
@@ -77,7 +86,11 @@
     "text": {
       "primary": {
         "$type": "color",
-        "$value": "{color.palette.zinc.900}",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0941, 0.0941, 0.1059],
+          "hex": "#18181b"
+        },
         "$extensions": {
           "com.figma.aliasData": {
             "targetVariableSetName": "Primitives",
@@ -88,7 +101,11 @@
       },
       "secondary": {
         "$type": "color",
-        "$value": "{color.palette.zinc.600}",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3216, 0.3216, 0.3569],
+          "hex": "#52525b"
+        },
         "$extensions": {
           "com.figma.aliasData": {
             "targetVariableSetName": "Primitives",
@@ -101,7 +118,11 @@
     "action": {
       "primary": {
         "$type": "color",
-        "$value": "{color.palette.indigo.700}",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2627, 0.2196, 0.7922],
+          "hex": "#4338ca"
+        },
         "$extensions": {
           "com.figma.aliasData": {
             "targetVariableSetName": "Primitives",
@@ -112,7 +133,7 @@
       },
       "primary-text": {
         "$type": "color",
-        "$value": "{color.palette.white}",
+        "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" },
         "$extensions": {
           "com.figma.aliasData": {
             "targetVariableSetName": "Primitives",
@@ -125,7 +146,11 @@
     "border": {
       "default": {
         "$type": "color",
-        "$value": "{color.palette.zinc.300}",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8314, 0.8314, 0.8471],
+          "hex": "#d4d4d8"
+        },
         "$extensions": {
           "com.figma.aliasData": {
             "targetVariableSetName": "Primitives",
@@ -136,7 +161,11 @@
       },
       "strong": {
         "$type": "color",
-        "$value": "{color.palette.zinc.500}",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4431, 0.4431, 0.4784],
+          "hex": "#71717a"
+        },
         "$extensions": {
           "com.figma.aliasData": {
             "targetVariableSetName": "Primitives",
@@ -149,7 +178,11 @@
     "feedback": {
       "danger": {
         "$type": "color",
-        "$value": "{color.palette.red.700}",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7255, 0.1098, 0.1098],
+          "hex": "#b91c1c"
+        },
         "$extensions": {
           "com.figma.aliasData": {
             "targetVariableSetName": "Primitives",
@@ -162,7 +195,11 @@
     "focus": {
       "ring": {
         "$type": "color",
-        "$value": "{color.palette.indigo.700}",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2627, 0.2196, 0.7922],
+          "hex": "#4338ca"
+        },
         "$extensions": {
           "com.figma.aliasData": {
             "targetVariableSetName": "Primitives",

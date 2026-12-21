@@ -4,7 +4,9 @@
 // Figma's import differs from our model (see docs/adr/003-figma-sync.md):
 //   - dimensions must be in px            → rem values are converted (1rem = 16px)
 //   - a font family is one name           → $extensions["com.pmateos.figma"].fontFamily
-//   - aliases to another collection need  → $extensions["com.figma.aliasData"]
+//   - aliases to another collection need  → $extensions["com.figma.aliasData"], and $value must be
+//                                           the resolved value: a "{path}" reference to another
+//                                           collection makes the whole import fail
 //   - Starter plans have no modes          → one collection per brand × mode
 //
 // Output: figma/import/primitives.tokens.json and figma/import/<brand>-<mode>.tokens.json.
@@ -83,16 +85,19 @@ export function figmaPrimitive(path, token) {
 }
 
 /**
- * A semantic token as Figma can import it: an alias into the primitives collection.
- * @param {string[]} path @param {Token} token @returns {Token}
+ * A semantic token as Figma can import it: an alias into the primitives collection, carrying the
+ * resolved primitive value (already in Figma form) as $value.
+ * @param {string[]} path @param {Token} token @param {Map<string, Token>} primitives Figma primitives by dotted path
+ * @returns {Token}
  */
-export function figmaSemantic(path, token) {
+export function figmaSemantic(path, token, primitives) {
   const target = /^\{([^{}]+)\}$/.exec(token.$value)?.[1];
-  if (!target) throw new Error(`${path.join(".")} must alias a primitive`);
+  const primitive = target && primitives.get(target);
+  if (!primitive) throw new Error(`${path.join(".")} must alias a primitive`);
   /** @type {Token} */
   const out = {
     $type: token.$type,
-    $value: token.$value,
+    $value: primitive.$value,
     $extensions: {
       "com.figma.aliasData": {
         targetVariableSetName: primitivesCollection,
@@ -109,12 +114,10 @@ export function figmaFiles() {
   const primitives = ["color", "radius", "font"].flatMap((name) =>
     flatten(readJson(`primitives/${name}.tokens.json`)),
   );
-  const files = [
-    {
-      name: "primitives.tokens.json",
-      document: nest(primitives.map(([path, token]) => [path, figmaPrimitive(path, token)])),
-    },
-  ];
+  /** @type {Entry[]} */
+  const figmaPrimitives = primitives.map(([path, token]) => [path, figmaPrimitive(path, token)]);
+  const byPath = new Map(figmaPrimitives.map(([path, token]) => [path.join("."), token]));
+  const files = [{ name: "primitives.tokens.json", document: nest(figmaPrimitives) }];
   for (const brand of brands) {
     for (const mode of modes) {
       const semantic = [
@@ -123,7 +126,7 @@ export function figmaFiles() {
       ].flatMap((file) => flatten(readJson(file)));
       files.push({
         name: `${brand}-${mode}.tokens.json`,
-        document: nest(semantic.map(([path, token]) => [path, figmaSemantic(path, token)])),
+        document: nest(semantic.map(([path, token]) => [path, figmaSemantic(path, token, byPath)])),
       });
     }
   }
