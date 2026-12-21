@@ -1,0 +1,74 @@
+{
+  "name": "@pmateos/primitives",
+  "version": "0.0.0",
+  "description": "Unstyled, accessible React 19 primitives for Jacquard: Slot, Tabs, Dialog, Menu and Combobox, following the WAI-ARIA Authoring Practices.",
+  "license": "MIT",
+  "author": "Patricia Mateos",
+  "homepage": "https://jacquard-eta.vercel.app",
+  "bugs": "https://github.com/pattirock/jacquard/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pattirock/jacquard.git",
+    "directory": "packages/primitives"
+  },
+  "keywords": [
+    "react",
+    "react-19",
+    "headless",
+    "primitives",
+    "accessibility",
+    "aria",
+    "react-server-components"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts",
+    "!src/**/*.test.tsx",
+    "!src/test-utils",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --coverage",
+    "check:dist": "node scripts/check-client-directives.mjs && publint --strict && attw --pack . --profile esm-only",
+    "prepack": "pnpm run build"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "catalog:",
+    "@repo/eslint-config": "workspace:*",
+    "@repo/tsconfig": "workspace:*",
+    "@testing-library/dom": "catalog:",
+    "@testing-library/react": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "axe-core": "catalog:",
+    "eslint": "catalog:",
+    "jsdom": "catalog:",
+    "publint": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
