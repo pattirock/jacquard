@@ -48,8 +48,9 @@ jobs:
           commit-message: "chore: version packages"
           pr-title: "chore: version packages"
         env:
-          # Used by @changesets/changelog-github to link PRs and authors.
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Used by @changesets/changelog-github to link PRs and authors. changesets/action
+          # fails when this differs from the github-token input, so it must be the same value.
+          GITHUB_TOKEN: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
 
   stage:
     name: Stage on npm
