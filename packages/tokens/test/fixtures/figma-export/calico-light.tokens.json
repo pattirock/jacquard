@@ -1,0 +1,285 @@
+{
+  "radius": {
+    "control": {
+      "$type": "number",
+      "$value": 10,
+      "$description": "Buttons, inputs, selects and other interactive controls.",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:16:99",
+        "com.figma.scopes": ["ALL_SCOPES"]
+      }
+    },
+    "indicator": {
+      "$type": "number",
+      "$value": 4,
+      "$description": "Checkboxes and other small selection indicators. Keep it small: a large radius turns a checkbox into a circle that reads as a radio button.",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:16:100",
+        "com.figma.scopes": ["ALL_SCOPES"],
+        "com.figma.aliasData": {
+          "targetVariableId": "VariableID:c88b2ef0107459125c135e467dfa0e5676586a6c/-1:-1",
+          "targetVariableName": "radius/scale/sm",
+          "targetVariableSetId": "VariableCollectionId:0c32ed14ba26116defe182c9853c9f9375f9ff9e/-1:-1",
+          "targetVariableSetName": "Primitives"
+        }
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "body": {
+        "$type": "string",
+        "$value": "Nunito",
+        "$description": "Text of the whole interface.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:16:101",
+          "com.figma.scopes": ["ALL_SCOPES"],
+          "com.figma.type": "string",
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:cdd3335c210853d67751dfc3da5661c27d764426/-1:-1",
+            "targetVariableName": "font/stack/rounded",
+            "targetVariableSetId": "VariableCollectionId:0c32ed14ba26116defe182c9853c9f9375f9ff9e/-1:-1",
+            "targetVariableSetName": "Primitives"
+          }
+        }
+      }
+    }
+  },
+  "color": {
+    "bg": {
+      "surface": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 1, 1],
+          "alpha": 1,
+          "hex": "#FFFFFF"
+        },
+        "$description": "Default page and component background.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:16:102",
+          "com.figma.scopes": ["ALL_SCOPES"],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:271d37ef7f94df1d99d866212273c30d9ce84a00/-1:-1",
+            "targetVariableName": "color/palette/white",
+            "targetVariableSetId": "VariableCollectionId:0c32ed14ba26116defe182c9853c9f9375f9ff9e/-1:-1",
+            "targetVariableSetName": "Primitives"
+          }
+        }
+      },
+      "muted": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9607999920845032, 0.9607999920845032, 0.9569000005722046],
+          "alpha": 1,
+          "hex": "#F5F5F4"
+        },
+        "$description": "Subtle background: secondary buttons, hover states, table headers.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:16:103",
+          "com.figma.scopes": ["ALL_SCOPES"],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:594f28b490587ccb3c969a0efef8fcb5450396b3/-1:-1",
+            "targetVariableName": "color/palette/stone/100",
+            "targetVariableSetId": "VariableCollectionId:0c32ed14ba26116defe182c9853c9f9375f9ff9e/-1:-1",
+            "targetVariableSetName": "Primitives"
+          }
+        }
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0471000000834465, 0.03920000046491623, 0.03530000150203705],
+          "alpha": 0.6000000238418579,
+          "hex": "#0C0A09"
+        },
+        "$description": "Backdrop behind modal dialogs.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:16:104",
+          "com.figma.scopes": ["ALL_SCOPES"],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:2ed3e4854baa5466078b1980ef6344ea86e73c59/-1:-1",
+            "targetVariableName": "color/palette/overlay/stone-950-60",
+            "targetVariableSetId": "VariableCollectionId:0c32ed14ba26116defe182c9853c9f9375f9ff9e/-1:-1",
+            "targetVariableSetName": "Primitives"
+          }
+        }
+      }
+    },
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.10980000346899033, 0.09799999743700027, 0.09019999951124191],
+          "alpha": 1,
+          "hex": "#1C1917"
+        },
+        "$description": "Body text and headings.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:16:105",
+          "com.figma.scopes": ["ALL_SCOPES"],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:87c7329ff101e68f60f3586a4458b17fb6da5bb4/-1:-1",
+            "targetVariableName": "color/palette/stone/900",
+            "targetVariableSetId": "VariableCollectionId:0c32ed14ba26116defe182c9853c9f9375f9ff9e/-1:-1",
+            "targetVariableSetName": "Primitives"
+          }
+        }
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.34119999408721924, 0.3255000114440918, 0.3059000074863434],
+          "alpha": 1,
+          "hex": "#57534E"
+        },
+        "$description": "Descriptions, hints and other supporting text.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:16:106",
+          "com.figma.scopes": ["ALL_SCOPES"],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:c2f0a9205ea73ae70b4e161f4191af5fba1463e8/-1:-1",
+            "targetVariableName": "color/palette/stone/600",
+            "targetVariableSetId": "VariableCollectionId:0c32ed14ba26116defe182c9853c9f9375f9ff9e/-1:-1",
+            "targetVariableSetName": "Primitives"
+          }
+        }
+      }
+    },
+    "action": {
+      "primary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.486299991607666, 0.17649999260902405, 0.0706000030040741],
+          "alpha": 1,
+          "hex": "#7C2D12"
+        },
+        "$description": "Background of primary actions.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:16:107",
+          "com.figma.scopes": ["ALL_SCOPES"],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:f92a20d04ee8928c684d4c6d7c39de50c4970da4/-1:-1",
+            "targetVariableName": "color/palette/orange/900",
+            "targetVariableSetId": "VariableCollectionId:0c32ed14ba26116defe182c9853c9f9375f9ff9e/-1:-1",
+            "targetVariableSetName": "Primitives"
+          }
+        }
+      },
+      "primary-text": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 1, 1],
+          "alpha": 1,
+          "hex": "#FFFFFF"
+        },
+        "$description": "Text and icons on color.action.primary.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:16:108",
+          "com.figma.scopes": ["ALL_SCOPES"],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:271d37ef7f94df1d99d866212273c30d9ce84a00/-1:-1",
+            "targetVariableName": "color/palette/white",
+            "targetVariableSetId": "VariableCollectionId:0c32ed14ba26116defe182c9853c9f9375f9ff9e/-1:-1",
+            "targetVariableSetName": "Primitives"
+          }
+        }
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8392000198364258, 0.8274999856948853, 0.819599986076355],
+          "alpha": 1,
+          "hex": "#D6D3D1"
+        },
+        "$description": "Decorative borders and dividers only: below 3:1, never the only boundary of a control.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:16:109",
+          "com.figma.scopes": ["ALL_SCOPES"],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:ede290a04d122d5c6d252f81fc3cc389106f5fbf/-1:-1",
+            "targetVariableName": "color/palette/stone/300",
+            "targetVariableSetId": "VariableCollectionId:0c32ed14ba26116defe182c9853c9f9375f9ff9e/-1:-1",
+            "targetVariableSetName": "Primitives"
+          }
+        }
+      },
+      "strong": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4706000089645386, 0.4431000053882599, 0.4235000014305115],
+          "alpha": 1,
+          "hex": "#78716C"
+        },
+        "$description": "Borders that identify form controls: at least 3:1 against the surface (WCAG 1.4.11).",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:16:110",
+          "com.figma.scopes": ["ALL_SCOPES"],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:9dd994ad2832b36b156d43069f8bc7b5412e4910/-1:-1",
+            "targetVariableName": "color/palette/stone/500",
+            "targetVariableSetId": "VariableCollectionId:0c32ed14ba26116defe182c9853c9f9375f9ff9e/-1:-1",
+            "targetVariableSetName": "Primitives"
+          }
+        }
+      }
+    },
+    "feedback": {
+      "danger": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7254999876022339, 0.10980000346899033, 0.10980000346899033],
+          "alpha": 1,
+          "hex": "#B91C1C"
+        },
+        "$description": "Errors and destructive states: text, borders and icons.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:16:111",
+          "com.figma.scopes": ["ALL_SCOPES"],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:1c4b1755d3456fcab4348be91412a672d71ac706/-1:-1",
+            "targetVariableName": "color/palette/red/700",
+            "targetVariableSetId": "VariableCollectionId:0c32ed14ba26116defe182c9853c9f9375f9ff9e/-1:-1",
+            "targetVariableSetName": "Primitives"
+          }
+        }
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7608000040054321, 0.2549000084400177, 0.0471000000834465],
+          "alpha": 1,
+          "hex": "#C2410C"
+        },
+        "$description": "Keyboard focus outline.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:16:112",
+          "com.figma.scopes": ["ALL_SCOPES"],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:61c23e23041a20af376365bf47db215dbe8cf078/-1:-1",
+            "targetVariableName": "color/palette/orange/700",
+            "targetVariableSetId": "VariableCollectionId:0c32ed14ba26116defe182c9853c9f9375f9ff9e/-1:-1",
+            "targetVariableSetName": "Primitives"
+          }
+        }
+      }
+    }
+  },
+  "$extensions": {
+    "com.figma.modeName": "calico-light"
+  }
+}
