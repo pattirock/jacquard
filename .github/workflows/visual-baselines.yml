@@ -3,6 +3,8 @@ name: Visual baselines
 # Run manually (Actions → Visual baselines → Run workflow) on the branch whose
 # screenshots should become the new reference. It regenerates every baseline on
 # Linux, the same platform CI compares on, and commits them to that branch.
+# With the SYNC_TOKEN secret (see tokens-sync.yml) the commit starts CI by itself; without it,
+# close and reopen the pull request.
 on:
   workflow_dispatch:
 
@@ -15,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.SYNC_TOKEN || github.token }}
 
       - uses: pnpm/action-setup@v4
 
