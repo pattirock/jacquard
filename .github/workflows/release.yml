@@ -26,6 +26,9 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
+          # SYNC_TOKEN (see tokens-sync.yml) makes the Version Packages pull request start CI by
+          # itself. Only this job uses it; publishing stays on OIDC.
+          token: ${{ secrets.SYNC_TOKEN || github.token }}
 
       - uses: pnpm/action-setup@v4
 
@@ -40,7 +43,7 @@ jobs:
         id: changesets
         uses: changesets/action@v2
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-token: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
           version-script: pnpm version-packages
           commit-message: "chore: version packages"
           pr-title: "chore: version packages"

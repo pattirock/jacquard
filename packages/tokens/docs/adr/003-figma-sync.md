@@ -66,3 +66,8 @@
   instead of overwriting it.
 - A Figma change still needs a person to export and upload a file. Automating that would need the
   Enterprise REST API or a plugin.
+- Pull requests opened with the default `GITHUB_TOKEN` do not start CI. The sync, Visual baselines
+  and Version Packages workflows use the repository secret `SYNC_TOKEN` (a fine-grained personal
+  access token limited to this repository) when it exists, so CI starts by itself; without it they
+  fall back to `GITHUB_TOKEN` and the pull request has to be closed and reopened. The token expires
+  and has to be renewed.
