@@ -13,8 +13,8 @@ components, built with Tailwind CSS v4 and React Server Components support.**
 > swap them and the same components weave a different brand.
 
 > [!NOTE]
-> Work in progress. The published packages ship 13 components and the base tokens; brands and the
-> Figma token pipeline (Project 2) and Jacquard's own headless primitives (Project 3) come next.
+> Work in progress. The published packages ship 13 components and tokens for 2 brands × 3 modes,
+> synchronised with Figma (Project 2). Jacquard's own headless primitives (Project 3) come next.
 
 ## Install
 
@@ -60,28 +60,55 @@ The reasoning behind this structure is recorded in
 
 ## Packages
 
-| Package                              | Description                                                                     | Status                            |
-| ------------------------------------ | ------------------------------------------------------------------------------- | --------------------------------- |
-| [`@pmateos/tokens`](packages/tokens) | Design tokens exposed as `--ds-*` CSS variables and Tailwind `@theme` utilities | On npm · minimal hand-written set |
-| `@pmateos/primitives`                | Headless primitives: Combobox, Dialog, Tabs, Menu                               | Planned (Project 3)               |
-| [`@pmateos/ui`](packages/ui)         | Accessible, typed React 19 components                                           | On npm · 13 components            |
+| Package                              | Description                                                                     | Status                                         |
+| ------------------------------------ | ------------------------------------------------------------------------------- | ---------------------------------------------- |
+| [`@pmateos/tokens`](packages/tokens) | Design tokens exposed as `--ds-*` CSS variables and Tailwind `@theme` utilities | On npm · 2 brands × 3 modes, synced with Figma |
+| `@pmateos/primitives`                | Headless primitives: Combobox, Dialog, Tabs, Menu                               | Planned (Project 3)                            |
+| [`@pmateos/ui`](packages/ui)         | Accessible, typed React 19 components                                           | On npm · 13 components                         |
 
 Internal tooling (never published): [`@repo/tsconfig`](packages/tsconfig) and
 [`@repo/eslint-config`](packages/eslint-config).
 
 ## Roadmap
 
-| Project                            | Focus                                                                         | Status      |
-| ---------------------------------- | ----------------------------------------------------------------------------- | ----------- |
-| 1 · Monorepo and distribution      | Packaging, versioning and distribution of `@pmateos/ui` with React 19 and RSC | In progress |
-| 2 · Figma → Tokens → Tailwind v4   | DTCG tokens, Style Dictionary, 2 brands × 3 modes, automated PRs              | Planned     |
-| 3 · Accessible headless primitives | Focus management, roving tabindex, ARIA, keyboard-only E2E tests              | Planned     |
-| 4 · Adoption audit CLI             | Measures design system adoption in other codebases (separate repository)      | Planned     |
+| Project                            | Focus                                                                         | Status  |
+| ---------------------------------- | ----------------------------------------------------------------------------- | ------- |
+| 1 · Monorepo and distribution      | Packaging, versioning and distribution of `@pmateos/ui` with React 19 and RSC | Done    |
+| 2 · Figma → Tokens → Tailwind v4   | DTCG tokens, Style Dictionary, 2 brands × 3 modes, automated PRs              | Done    |
+| 3 · Accessible headless primitives | Focus management, roving tabindex, ARIA, keyboard-only E2E tests              | Planned |
+| 4 · Adoption audit CLI             | Measures design system adoption in other codebases (separate repository)      | Planned |
+
+## Project 2 · Figma → Tokens → Tailwind v4
+
+The design tokens are the single source of truth, as [DTCG](https://www.designtokens.org/TR/2025.10/format/)
+JSON in the repository, and Figma is a client of it:
+
+```text
+Figma ◄── figma:export ── tokens/ (DTCG JSON) ── Style Dictionary ──► theme.css ──► npm
+  │                          ▲
+  └── Export mode ──► upload ┴── tokens-sync.yml ──► pull request (diff table, changeset, CI)
+```
+
+- **Three layers:** primitives (literal values), semantic tokens per brand and mode, and component
+  tokens. Components only see semantic tokens, as `--ds-*` variables.
+- **2 brands × 3 modes:** `jacquard` and `calico`, each in `light`, `dark` and `high-contrast`,
+  chosen with `data-brand` and `data-mode` or by the user's `prefers-*` settings.
+- **Quality gates in CI:** the official DTCG JSON Schema, WCAG contrast of every semantic pair in
+  all 6 combinations, an ESLint rule against raw colours and radii in components, axe and visual
+  regression in a real browser, and a Playwright spec of the theme cascade.
+- **Figma sync with native import and export, no plugins.** A change made in Figma comes back as a
+  pull request with a table of what changed; Figma cannot change which variables exist or put a
+  hand-typed value where an alias belongs.
+
+Details in the [`@pmateos/tokens` README](packages/tokens#from-figma-to-npm); decisions in
+[tokens-001](packages/tokens/docs/adr/001-dtcg-source-of-truth.md),
+[tokens-002](packages/tokens/docs/adr/002-theming-with-tailwind.md) and
+[tokens-003](packages/tokens/docs/adr/003-figma-sync.md).
 
 ## Documentation
 
 [`apps/docs`](apps/docs) is Jacquard's Storybook, **deployed at [jacquard-eta.vercel.app](https://jacquard-eta.vercel.app)**: stories for every component, usage guidelines
-("When to use / When not to use") and theming docs, with a light/dark toolbar. CI checks every
+("When to use / When not to use") and theming docs, with brand and mode toolbars. CI checks every
 story in a real browser with axe (colour contrast included) and visual regression.
 
 ## Getting started
@@ -115,6 +142,9 @@ package's own `docs/adr` folder (package-specific).
 
 - [ADR-0001 · Single monorepo for Jacquard](docs/adr/0001-single-monorepo.md)
 - [ADR-0002 · Releases through npm staged publishing](docs/adr/0002-staged-releases.md)
+- `@pmateos/tokens`: [DTCG as the source of truth](packages/tokens/docs/adr/001-dtcg-source-of-truth.md) ·
+  [Theming with Tailwind v4](packages/tokens/docs/adr/002-theming-with-tailwind.md) ·
+  [Figma sync](packages/tokens/docs/adr/003-figma-sync.md)
 - `@pmateos/ui`: [CSS with Tailwind v4](packages/ui/docs/adr/001-css-distribution.md) ·
   [React Server Components](packages/ui/docs/adr/002-react-server-components.md) ·
   [Radix as a temporary base](packages/ui/docs/adr/003-radix-temporary-base.md) ·
