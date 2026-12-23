@@ -1,6 +1,6 @@
 {
   "name": "@pmateos/primitives",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Unstyled, accessible React 19 primitives for Jacquard: Slot, Tabs, Dialog, Menu and Combobox, following the WAI-ARIA Authoring Practices.",
   "license": "MIT",
   "author": "Patricia Mateos",
